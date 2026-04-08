@@ -1,15 +1,17 @@
-# 额外依赖 (在 verlai/verl:base-verl0.5-cu126-cudnn9.8-torch2.7.1-fa2.7.4 之上)
+# 额外依赖 (在 verlai/verl:app-verl0.5-vllm0.10.0-mcore0.13.0-te2.2 之上)
 #
-# base image 已自带: torch, transformers, peft, datasets, pandas, pyarrow,
-#   ray, wandb, accelerate, flash-attn, hydra-core, omegaconf, dill,
-#   pybind11, codetiming, pylatexenc, tensordict, torchdata, huggingface-hub
+# app image 已自带: torch, transformers, peft, datasets, pandas, pyarrow,
+#   ray, wandb, accelerate, flash-attn, hydra-core, omegaconf, vllm 等全部重依赖
 #
-# 以下是需要额外安装或版本约束的包:
+# verl 本体不在 base image 里, 需要额外装:
 
-# Pin transformers<5.0: verl 0.5 的 MultiTurnSFTDataset 依赖
-# apply_chat_template(return_tensors="pt") 返回 torch.Tensor (4.x) 而非 BatchEncoding (5.x)。
-# 如果装了 5.x，verl 的 multiturn_sft_dataset.py 会在 .tolist() 处 crash。
-# 通过 pin 版本避免这个问题，不需要修改 verl 源码。
+# verl: pin 到 0.5.x, 与 base image 的依赖版本对齐
+verl>=0.5.0,<0.6.0
+
+# transformers: pin <5.0, verl 0.5 的 MultiTurnSFTDataset 依赖
+# apply_chat_template(return_tensors="pt") 在 5.x 返回 BatchEncoding 而非 Tensor,
+# 导致 verl 内部 .tolist() crash. 通过 pin 版本规避, 不修改 verl 源码.
 transformers>=4.53,<5.0
 
-hf-transfer==0.1.9
+# 加速 HuggingFace 模型下载
+hf-transfer>=0.1.8
