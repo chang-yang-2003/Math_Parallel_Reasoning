@@ -113,7 +113,7 @@ torchrun --standalone --nnodes=1 --nproc_per_node="${NPROC_PER_NODE}" \
   trainer.project_name="${PROJECT_NAME}" \
   trainer.experiment_name="${EXPERIMENT_NAME}" \
   trainer.resume_mode="${RESUME_MODE}" \
-  trainer.checkpoint.save_contents=[model,optimizer,extra,hf_model] \
+  trainer.checkpoint.save_contents=[model,optimizer,extra] \
   ulysses_sequence_parallel_size=1 \
   use_remove_padding=false \
   "${EXTRA_ARGS[@]}"

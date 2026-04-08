@@ -1,17 +1,43 @@
-# 额外依赖 (在 verlai/verl:app-verl0.5-vllm0.10.0-mcore0.13.0-te2.2 之上)
+# PR_SFT_F 完整依赖
+# 适用于: Python 3.10+, CUDA 12.x, NVIDIA 驱动 >= 560
 #
-# app image 已自带: torch, transformers, peft, datasets, pandas, pyarrow,
-#   ray, wandb, accelerate, flash-attn, hydra-core, omegaconf, vllm 等全部重依赖
+# 安装方式:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
 #
-# verl 本体不在 base image 里, 需要额外装:
+# PyTorch 必须从 PyTorch 官方 index 安装 (cu126 版本)
+# flash-attn 必须从 GitHub release 安装 (见下方注释)
 
-# verl: pin 到 0.5.x, 与 base image 的依赖版本对齐
+# === Core: PyTorch + CUDA 12.6 ===
+torch==2.7.1
+torchvision==0.22.1
+torchaudio==2.7.1
+
+# === VeRL SFT trainer ===
 verl>=0.5.0,<0.6.0
 
-# transformers: pin <5.0, verl 0.5 的 MultiTurnSFTDataset 依赖
-# apply_chat_template(return_tensors="pt") 在 5.x 返回 BatchEncoding 而非 Tensor,
-# 导致 verl 内部 .tolist() crash. 通过 pin 版本规避, 不修改 verl 源码.
+# === Transformers ecosystem ===
+# pin <5.0: verl 0.5 的 MultiTurnSFTDataset 依赖 apply_chat_template
+# 返回 torch.Tensor, transformers 5.x 改成了 BatchEncoding 会导致 crash
 transformers>=4.53,<5.0
-
-# 加速 HuggingFace 模型下载
+peft>=0.16.0
+accelerate>=1.9.0
+datasets>=4.0.0
+tokenizers>=0.21.0
+safetensors>=0.5.0
+huggingface-hub>=0.33.0
 hf-transfer>=0.1.8
+
+# === VeRL runtime dependencies ===
+ray>=2.40.0
+hydra-core>=1.3.2
+omegaconf>=2.3.0
+tensordict>=0.6.0,<0.7.0
+torchdata>=0.11.0
+pandas>=2.0.0
+pyarrow>=19.0.0
+wandb>=0.21.0
+numpy>=1.26.0,<2.0.0
+
+# === flash-attn (需要单独安装, 见 setup.sh) ===
+# flash-attn 无法直接通过 requirements.txt 安装 (需要匹配 CUDA + torch 版本的预编译 wheel)
+# 安装命令见 setup.sh

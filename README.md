@@ -2,24 +2,14 @@
 
 基于 VeRL 的 SFT pipeline，将 Qwen3-4B 微调为数学推理图规划器（planner）。模型学习在给定计算预算（mid/high）下，为数学问题选择最优推理模式（serial / strategy / decompose / verify）并输出结构化 JSON 推理图。
 
-**镜像**: `verlai/verl:app-verl0.5-vllm0.10.0-mcore0.13.0-te2.2`
-
 ## Quickstart
 
-**裸机 Linux 服务器**（队友主路径）：
-
 ```bash
 git clone https://github.com/YC0YC0YC/PR_SFT_F.git && cd PR_SFT_F
-./run.sh                                    # 起容器, 自动装依赖
-bash scripts/run_sft_qwen3_4b_lora.sh       # 容器内跑训练
-```
-
-**RunPod / 已在容器内的环境**：
-
-```bash
-git clone https://github.com/YC0YC0YC/PR_SFT_F.git && cd PR_SFT_F
-pip install -r requirements.txt             # 直接装, 不用再起容器
-bash scripts/run_sft_qwen3_4b_lora.sh
+bash setup.sh                                       # 安装全部依赖
+export HF_TOKEN=<你的token>
+python3 tools/convert_graph_json_to_verl_sft.py --input_path ./data --output_dir ./data/verl_sft
+bash scripts/run_sft_qwen3_4b_lora.sh               # 开始训练
 ```
 
 ## 环境要求
@@ -27,108 +17,30 @@ bash scripts/run_sft_qwen3_4b_lora.sh
 | 项目 | 最低要求 |
 |------|---------|
 | GPU | NVIDIA GPU, 24GB+ 显存（RTX 4090 验证通过） |
-| NVIDIA 驱动 | >= 560（支持 CUDA 12.6） |
-| Docker | Docker Engine + NVIDIA Container Toolkit |
-| 磁盘 | 50GB+（镜像 ~20GB + 模型缓存 ~8GB + 数据/checkpoint） |
-| 内存 | 32GB+ 推荐 |
+| NVIDIA 驱动 | >= 560 |
+| CUDA Toolkit | 12.x（`nvcc --version` 能跑通） |
+| Python | 3.10+ |
+| 磁盘 | 30GB+（模型缓存 ~8GB + 数据/checkpoint） |
 
-## 复现指南
-
-### RunPod 用户
-
-1. 创建 Pod：
-   - **Container Image**: `verlai/verl:app-verl0.5-vllm0.10.0-mcore0.13.0-te2.2`
-   - **Container Disk**: 50GB
-   - **Volume Mount Path**: `/workspace`（挂 Network Volume 保持数据持久化）
-   - GPU 选 RTX 4090 或同等算力
-
-2. SSH 连入 Pod 后：
-
-```bash
-cd /workspace
-git clone <repo> PR_SFT_F && cd PR_SFT_F
-pip install -r requirements.txt
-export HF_TOKEN=<你的token>
-export HF_ENDPOINT=https://hf-mirror.com
-
-# 转换数据
-python3 tools/convert_graph_json_to_verl_sft.py --input_path ./data --output_dir ./data/verl_sft
-
-# 训练
-bash scripts/run_sft_qwen3_4b_lora.sh
-```
-
-RunPod Pod 本身已经是 Docker 容器，不需要再跑 `run.sh`（Pod 内没有 Docker daemon）。直接 `pip install` 即可。
-
-### 国内裸机 Linux 服务器
-
-**前置条件**：Docker Engine + NVIDIA Container Toolkit + NVIDIA 驱动 >= 560
-
-1. 拉取镜像：
-
-```bash
-docker pull verlai/verl:app-verl0.5-vllm0.10.0-mcore0.13.0-te2.2
-```
-
-如果 Docker Hub 拉不动，配置镜像加速器：
-
-```bash
-sudo tee /etc/docker/daemon.json <<EOF
-{
-  "registry-mirrors": ["https://<你的加速器>.mirror.aliyuncs.com"]
-}
-EOF
-sudo systemctl restart docker
-```
-
-2. 克隆项目并启动：
+## 安装
 
 ```bash
 git clone https://github.com/YC0YC0YC/PR_SFT_F.git && cd PR_SFT_F
-./run.sh
+bash setup.sh
 ```
 
-`run.sh` 会自动拉镜像（如果本地没有）、创建容器、安装依赖、验证环境，然后进入容器 bash。
+`setup.sh` 会自动：
+1. 从 PyTorch 官方 index 安装 `torch 2.7.1+cu126`
+2. 安装 verl、transformers、peft 等全部依赖
+3. 编译安装 flash-attn（如果编译失败可跳过：`bash setup.sh --no-flash`）
+4. 验证安装结果
 
-3. 容器内设置 HF token 并开始训练：
-
+国内用户如果 pip 下载慢，设置镜像源：
 ```bash
-export HF_TOKEN=<你的token>
-python3 tools/convert_graph_json_to_verl_sft.py --input_path ./data --output_dir ./data/verl_sft
-bash scripts/run_sft_qwen3_4b_lora.sh
+pip config set global.index-url https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
 ```
 
-模型权重（Qwen/Qwen3-4B, ~8GB）首次运行时自动从 HF 镜像站下载（`run.sh` 已设置 `HF_ENDPOINT=https://hf-mirror.com`）。
-
-### 完全离线场景
-
-在能联网的机器上准备：
-
-```bash
-# 1. 导出 Docker 镜像
-docker pull verlai/verl:app-verl0.5-vllm0.10.0-mcore0.13.0-te2.2
-docker save verlai/verl:app-verl0.5-vllm0.10.0-mcore0.13.0-te2.2 | gzip > verl-app.tar.gz
-# 约 20GB
-
-# 2. 下载模型权重
-export HF_ENDPOINT=https://hf-mirror.com
-huggingface-cli download Qwen/Qwen3-4B --local-dir ./qwen3-4b
-```
-
-传输到目标机器后：
-
-```bash
-# 加载镜像
-gunzip -c verl-app.tar.gz | docker load
-
-# 启动
-cd PR_SFT_F
-./run.sh
-
-# 容器内: 把离线模型放到缓存位置
-# 或直接通过 MODEL_PATH 环境变量指定本地路径:
-MODEL_PATH=/path/to/qwen3-4b bash scripts/run_sft_qwen3_4b_lora.sh
-```
+PyTorch cu126 wheel 需要从官方源下载，`setup.sh` 已通过 `--extra-index-url` 处理。
 
 ## 数据准备
 
@@ -142,6 +54,9 @@ MODEL_PATH=/path/to/qwen3-4b bash scripts/run_sft_qwen3_4b_lora.sh
 转换为 VeRL SFT 格式：
 
 ```bash
+export HF_TOKEN=<你的token>
+export HF_ENDPOINT=https://hf-mirror.com  # 国内加速
+
 python3 tools/convert_graph_json_to_verl_sft.py \
   --input_path ./data \
   --output_dir ./data/verl_sft \
@@ -217,9 +132,12 @@ Qwen3-4B 是 gated 模型，需要 HuggingFace 账号并 accept license。设置
 ```bash
 export HF_TOKEN=<你的token>
 ```
-国内加速：`run.sh` 已设置 `HF_ENDPOINT=https://hf-mirror.com`。手动设置同理。
+国内加速：
+```bash
+export HF_ENDPOINT=https://hf-mirror.com
+```
 
-⚠️ `HF_TOKEN` 只在当前 shell 有效，重启容器或重开 SSH 需要重新 export。不要把 token 写进任何文件 commit 到 git。
+⚠️ `HF_TOKEN` 只在当前 shell 有效，重启终端需要重新 export。不要把 token 写进任何文件 commit 到 git。
 
 **GPU OOM**
 
@@ -228,19 +146,27 @@ export HF_TOKEN=<你的token>
 2. `LORA_RANK=8`（从 16 降）
 3. `MICRO_BATCH_SIZE_PER_GPU=1`（已是最低，不要再降）
 
+**flash-attn 编译失败**
+
+不影响训练，只是速度会慢一些。可以跳过：
+```bash
+bash setup.sh --no-flash
+```
+稍后单独重试：`pip install flash-attn --no-build-isolation`
+
 **FSDP Deprecation Warning**
 
 ```
 FutureWarning: FSDP.state_dict_type() ... are being deprecated.
 ```
-这是 PyTorch 2.7 的预告性警告，不影响运行，可忽略。
+PyTorch 2.7 的预告性警告，不影响运行，可忽略。
 
 ## 项目结构
 
 ```
 PR_SFT_F/
-├── run.sh                     # 一键启动脚本 (Docker 环境)
-├── requirements.txt           # 额外依赖
+├── setup.sh                   # 一键安装脚本
+├── requirements.txt           # 完整依赖 (精确版本)
 ├── scripts/
 │   └── run_sft_qwen3_4b_lora.sh   # 训练启动脚本
 ├── tools/

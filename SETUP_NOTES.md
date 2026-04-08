@@ -168,37 +168,18 @@ print(tokenizer.decode(outputs[0][inputs.input_ids.shape[-1]:], skip_special_tok
 
 system prompt 的完整定义在 `tools/convert_graph_json_to_verl_sft.py` 的 `SYSTEM_PROMPT_TEMPLATE` 常量中，`build_system_prompt(budget)` 会将 `{budget}` 替换为实际值（"mid" 或 "high"）。推理时必须使用和训练时一致的 prompt，否则输出质量会下降。
 
-## 4. 推理引擎 vllm 注意事项
+## 4. 故障排除
 
-当前镜像 `verlai/verl:app-verl0.5-vllm0.10.0-mcore0.13.0-te2.2` 预装了：
-- vllm 0.10.0
-- megatron-core 0.13.0
-- transformer-engine 2.2
-
-**SFT 阶段完全不会用到这些组件**，verl 的 `fsdp_sft_trainer` 只依赖 PyTorch FSDP + peft。
-
-⚠️ **不要在当前镜像里 `pip install sglang` 或升级 vllm**。这些包和镜像中预编译的 CUDA 扩展（flash-attn、xformers、transformer-engine）的 ABI 强耦合，手动装会导致运行时 segfault 或 CUDA 错误。
-
-如果后续 RL 阶段需要 sglang 做 rollout，正确做法是换镜像：
-
-```
-verlai/verl:app-verl0.5-sglang0.4.10.post2-mcore0.13.0-te2.2
-```
-
-## 5. 故障排除
-
-（README 已覆盖：模型下载失败、GPU OOM、FSDP warning。以下是补充。）
+（README 已覆盖：模型下载失败、GPU OOM、flash-attn 编译失败、FSDP warning。以下是补充。）
 
 **模型缓存损坏（下载中断后再次运行报错）**
 
-`run.sh` 设置了 `HF_HOME=/workspace/PR_SFT_F/.cache/hf`，模型缓存在宿主机项目目录下：
+模型默认缓存在 `~/.cache/huggingface/hub/`（或 `$HF_HOME/hub/`）：
 
 ```bash
-rm -rf /workspace/PR_SFT_F/.cache/hf/hub/models--Qwen--Qwen3-4B
+rm -rf ~/.cache/huggingface/hub/models--Qwen--Qwen3-4B
 # 重新运行训练，会自动重新下载
 ```
-
-RunPod 用户如果没用 `run.sh`（直接 pip install），`HF_HOME` 可能未设置，此时默认路径是 `~/.cache/huggingface/hub/`。
 
 **transformers 被意外升级到不兼容版本**
 
@@ -208,13 +189,12 @@ pip install "transformers>=4.53,<5.0" --force-reinstall
 
 `requirements.txt` 已 pin 了版本范围，正常 `pip install -r requirements.txt` 不会超出。但如果手动 `pip install transformers` 或安装了其他包导致升级，用上面的命令强制回退。
 
-**容器内 CUDA 不可见（`nvidia-smi` 报错）**
+**CUDA 不可见（`nvidia-smi` 报错）**
 
 检查顺序：
-1. 宿主机 `nvidia-smi` 是否正常
-2. `nvidia-container-toolkit` 是否安装：`dpkg -l | grep nvidia-container`
-3. Docker daemon 是否重启过：`sudo systemctl restart docker`
-4. `run.sh` 里的 `--runtime=nvidia --gpus all` 是否正确传递
+1. NVIDIA 驱动是否安装：`nvidia-smi`
+2. CUDA Toolkit 是否安装：`nvcc --version`
+3. PyTorch 是否识别 GPU：`python3 -c "import torch; print(torch.cuda.is_available())"`
 
 **wandb 报错或要求登录**
 
@@ -223,17 +203,22 @@ pip install "transformers>=4.53,<5.0" --force-reinstall
 export WANDB_MODE=disabled
 ```
 
-训练脚本默认 `trainer.logger=console`，不会主动调 wandb。但如果环境里有 wandb 自动初始化的 hook，用上面的变量禁用。
+训练脚本默认 `trainer.logger=console`，不会主动调 wandb。
 
 **训练第一个 step 卡很久**
 
 正常现象。首次 forward 时 PyTorch 编译和缓存 CUDA kernel（特别是 flash-attn），通常 30 秒到 2 分钟。之后每 step 约 2-3 秒（4090 单卡）。
 
-**/workspace 数据丢失（RunPod）**
+**pip 安装 PyTorch 时下载的是 CPU 版本**
 
-RunPod Pod 的 Container Disk 是临时的，停机后清空。数据持久化必须挂 Network Volume 到 `/workspace`。检查 Pod 配置中 Volume Mount Path 是否设为 `/workspace`。
+确保安装时带 `--extra-index-url`：
+```bash
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
+```
 
-## 6. 项目演进上下文
+`setup.sh` 已自动处理。如果手动安装，务必加这个参数。
+
+## 5. 项目演进上下文
 
 本 SFT pipeline 是 NPR-Select 项目的 **Stage A: Operator Graph SFT**。
 
