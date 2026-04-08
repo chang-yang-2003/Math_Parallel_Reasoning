@@ -1,0 +1,41 @@
+# Checkpoints & model weights
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# Converted data (can be regenerated)
+data/verl_sft/
+
+# HuggingFace cache
+.cache/
+
+# Hydra outputs
+outputs/
+
+# Wandb
+wandb/
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/

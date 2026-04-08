@@ -1,0 +1,25 @@
+# 进阶方案: 构建自包含镜像
+# 日常使用推荐 run.sh, 不需要 build
+#
+# 用法:
+#   docker compose up -d
+#   docker compose exec verl bash
+#   docker compose down
+
+services:
+  verl:
+    build: .
+    image: pr-sft-f:latest
+    runtime: nvidia
+    shm_size: "10g"
+    volumes:
+      - ./data:/workspace/PR_SFT_F/data
+      - ./checkpoints:/workspace/PR_SFT_F/checkpoints
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - PYTHONUNBUFFERED=1
+      - HYDRA_FULL_ERROR=1
+      - HF_ENDPOINT=https://hf-mirror.com
+    stdin_open: true
+    tty: true
+    command: sleep infinity

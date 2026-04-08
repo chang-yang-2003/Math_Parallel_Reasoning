@@ -1,0 +1,10 @@
+checkpoints/
+data/verl_sft/
+outputs/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.egg-info/
+.claude/

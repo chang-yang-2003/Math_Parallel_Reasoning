@@ -1,0 +1,52 @@
+● All changes are complete. Here's a summary:
+
+  Changes Made
+
+  New Files Created
+
+  ┌──────────────────┬─────────────────────────────────────────────────────────────┐
+  │       File       │                           Purpose                           │
+  ├──────────────────┼─────────────────────────────────────────────────────────────┤
+  │ setup_env.sh     │ One-click dependency install (transformers, peft, verl,     │
+  │                  │ etc.)                                                       │
+  ├──────────────────┼─────────────────────────────────────────────────────────────┤
+  │ Dockerfile       │ Reproducibility artifact for other machines                 │
+  ├──────────────────┼─────────────────────────────────────────────────────────────┤
+  │ .dockerignore    │ Excludes checkpoints, models, caches                        │
+  ├──────────────────┼─────────────────────────────────────────────────────────────┤
+  │ requirements.txt │ Pinned dependency list                                      │
+  └──────────────────┴─────────────────────────────────────────────────────────────┘
+
+  Existing Files Modified
+
+  File: tools/convert_graph_json_to_verl_sft.py
+  Changes: SYSTEM_PROMPT parameterized by {budget} (was hardcoded "mid"); added
+    --tokenizer_path CLI arg; default tokenizer changed to Qwen/Qwen3-4B-Instruct
+  ────────────────────────────────────────
+  File: tools/inspect_sft_batch.py
+  Changes: Default tokenizer changed to Qwen/Qwen3-4B-Instruct
+  ────────────────────────────────────────
+  File: scripts/run_sft_qwen3_4b_lora.sh (renamed from *_2x4090.sh)
+  Changes: NPROC_PER_NODE=1, TRAIN_BATCH_SIZE=2, model path = Qwen/Qwen3-4B-Instruct
+  ────────────────────────────────────────
+  File: README_sft_graph_planner.md
+  Changes: Added prerequisites section, updated for 1x4090, budget-aware prompt docs
+
+  Execution Order
+
+  # 1. Install dependencies
+  bash setup_env.sh
+
+  # 2. Convert data (budget auto-inferred from directory: data/high/ -> high,
+  data/mid/ -> mid)
+  python3 tools/convert_graph_json_to_verl_sft.py \
+    --input_path ./data --output_dir ./data/verl_sft
+
+  # 3. Inspect
+  python3 tools/inspect_sft_batch.py --parquet_path ./data/verl_sft/train.parquet
+
+  # 4. Smoke test (1 step)
+  EPOCHS=1 bash scripts/run_sft_qwen3_4b_lora.sh trainer.total_training_steps=1
+
+  # 5. Full training
+  bash scripts/run_sft_qwen3_4b_lora.sh
