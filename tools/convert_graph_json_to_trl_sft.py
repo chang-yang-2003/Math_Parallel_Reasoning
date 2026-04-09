@@ -48,12 +48,12 @@ def build_system_prompt(budget: str) -> str:
 ALLOWED_MODES = {"serial", "strategy", "decompose", "verify"}
 DEFAULT_TOKENIZER_PATH = "Qwen/Qwen3-4B"
 
-LOGGER = logging.getLogger("convert_graph_json_to_verl_sft")
+LOGGER = logging.getLogger("convert_graph_json_to_trl_sft")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Convert graph-planner JSON/JSONL data into VeRL multiturn SFT parquet files."
+        description="Convert graph-planner JSON/JSONL data into TRL SFT parquet files (conversational format)."
     )
     parser.add_argument("--input_path", required=True, help="Input file or directory containing JSON/JSONL files.")
     parser.add_argument("--output_dir", required=True, help="Directory to write train.parquet and val.parquet.")
@@ -201,7 +201,7 @@ def load_tokenizer(tokenizer_path: str):
     except ImportError as exc:
         raise RuntimeError(
             "transformers is required for token statistics and length filtering. "
-            "Run this script inside your VeRL Docker environment."
+            "Install it via: pip install transformers"
         ) from exc
 
     try:

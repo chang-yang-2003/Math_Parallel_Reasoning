@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# PR_SFT_F 环境安装脚本 (pip, 非 Docker)
+# PR_SFT_F 环境安装脚本 (pip)
 #
 # 前提:
 #   1. Python 3.10+
@@ -45,12 +45,10 @@ fi
 # --- 3. 验证 ---
 echo "[3/3] 验证安装..."
 python3 -c "
-import torch, verl, transformers, peft
-v = transformers.__version__
-assert int(v.split('.')[0]) < 5, f'transformers {v} >= 5.0, 需要 <5.0'
+import torch, trl, transformers, peft
 print(f'  torch={torch.__version__} cuda={torch.version.cuda}')
-print(f'  verl={getattr(verl, \"__version__\", \"ok\")}')
-print(f'  transformers={v}')
+print(f'  trl={trl.__version__}')
+print(f'  transformers={transformers.__version__}')
 print(f'  peft={peft.__version__}')
 try:
     from flash_attn import flash_attn_func
@@ -68,5 +66,5 @@ echo ""
 echo "下一步:"
 echo "  export HF_TOKEN=<你的token>"
 echo "  export HF_ENDPOINT=https://hf-mirror.com  # 国内加速"
-echo "  python3 tools/convert_graph_json_to_verl_sft.py --input_path ./data --output_dir ./data/verl_sft"
+echo "  python3 tools/convert_graph_json_to_trl_sft.py --input_path ./data --output_dir ./data/trl_sft"
 echo "  bash scripts/run_sft_qwen3_4b_lora.sh"

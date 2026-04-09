@@ -16,7 +16,7 @@ LOGGER = logging.getLogger("inspect_sft_batch")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Inspect a few samples from a VeRL SFT parquet file.")
+    parser = argparse.ArgumentParser(description="Inspect a few samples from a TRL SFT parquet file.")
     parser.add_argument("--parquet_path", required=True, help="Path to train.parquet or val.parquet.")
     parser.add_argument("--num_samples", type=int, default=3, help="Number of random rows to inspect.")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for deterministic sampling.")
@@ -37,7 +37,7 @@ def load_tokenizer(tokenizer_path: str):
         from transformers import AutoTokenizer
     except ImportError as exc:
         raise RuntimeError(
-            "transformers is required for token inspection. Run this script inside your VeRL Docker environment."
+            "transformers is required for token inspection. Install it via: pip install transformers"
         ) from exc
 
     try:

@@ -1,25 +1,25 @@
 # SETUP_NOTES
 
-README 的补充细节。按需查阅，不需要从头读到尾。
+README 的补充细节。按需查阅。
 
 ## 1. 训练超参详解
 
-超参定义在 `scripts/run_sft_qwen3_4b_lora.sh`，全部可通过同名环境变量覆盖。
+超参定义在 `scripts/train_sft.py`，shell 包装器 `scripts/run_sft_qwen3_4b_lora.sh` 通过环境变量覆盖。
 
 ### LoRA 配置
 
-- **rank=16, alpha=32**: alpha/rank=2 是常用的 LoRA scaling 比例。rank=16 在 4B 模型上能覆盖足够的表达能力，同时显存开销 < 200MB。
-- **target_modules=all-linear**: 对模型中所有 Linear 层（包括 q/k/v/o_proj、gate/up/down_proj）都加 LoRA adapter。相比只加 q_proj/v_proj，能力更强，训练显存只多约 30%。
+- **rank=16, alpha=32**: alpha/rank=2 是常用的 LoRA scaling 比例。rank=16 在 4B 模型上能覆盖足够的表达能力，同时 adapter 只占 ~132MB。
+- **target_modules=all-linear**: 对模型中所有 Linear 层（q/k/v/o_proj、gate/up/down_proj）都加 LoRA adapter。相比只加 q_proj/v_proj，能力更强，训练显存只多约 30%。
 
 ### 序列长度
 
-- **max_seq_len=3072**: 数据 token 长度分布为 p50=811, p90=1084, p95=1177, max=2330。3072 能容纳 100% 的样本（含 chat template 开销），留有余量。
+- **max_length=3072**: 数据 token 长度分布为 p50=811, p90=1084, p95=1177, max=2330。3072 能容纳 100% 的样本（含 chat template 开销），留有余量。
 - 如果 OOM，降到 2048 仍能覆盖 >99% 样本。
 
 ### Batch size
 
-- **micro_batch_size_per_gpu=1, train_batch_size=2**: 单卡 4090 (48GB) 下，LoRA + bf16 + gradient checkpointing + max_len=3072，micro batch 1 是稳定不 OOM 的配置。global batch 2 意味着 2 步梯度累积。
-- 不建议在 4090 单卡上把 micro batch 开到 2，长序列（>2000 tokens）会 OOM。
+- **micro_batch_size=1, grad_accum_steps=2**: 单卡 24GB 显存下，LoRA + bf16 + gradient checkpointing + max_len=3072 的稳定配置。全局 batch = 1 × 2 = 2。
+- 48GB 显存的卡可以尝试 `MICRO_BATCH_SIZE=2 GRAD_ACCUM_STEPS=2`（global batch = 4）。
 
 ### Learning rate
 
@@ -27,22 +27,20 @@ README 的补充细节。按需查阅，不需要从头读到尾。
 
 ### 多卡调整方向
 
-在多卡服务器（如 8xA100）上：
+TRL 使用 accelerate 驱动多卡。在多卡服务器上：
 
 ```bash
-NPROC_PER_NODE=8 \
-MICRO_BATCH_SIZE_PER_GPU=2 \
-TRAIN_BATCH_SIZE=32 \
-LR=1e-4 \
-bash scripts/run_sft_qwen3_4b_lora.sh
+accelerate launch --num_processes 8 scripts/train_sft.py \
+    --micro_batch_size 2 \
+    --grad_accum_steps 2 \
+    --lr 1e-4
 ```
 
 经验法则：
-- `NPROC_PER_NODE` = 实际 GPU 数
-- `MICRO_BATCH_SIZE_PER_GPU` 可以开到 2-4（A100 80GB）
-- `TRAIN_BATCH_SIZE` = NPROC × MICRO × grad_accum_steps，推荐 16-64
-- LR：global batch 增大时适度调高，但不要线性 scale。LoRA SFT 对 LR 不敏感，5e-5 到 2e-4 区间内实验，上限不超过 2e-4
-- `TRAIN_BATCH_SIZE` 必须能被 `NPROC_PER_NODE` 整除
+- `num_processes` = 实际 GPU 数
+- `micro_batch_size` 可以开到 2-4（A100 80GB）
+- 全局 batch = num_processes × micro_batch × grad_accum_steps，推荐 16-64
+- LR 不要线性 scale，LoRA SFT 对 LR 不敏感，5e-5 到 2e-4 区间内实验
 
 ## 2. 数据格式详解
 
@@ -76,7 +74,7 @@ bash scripts/run_sft_qwen3_4b_lora.sh
 
 ### 转换逻辑
 
-`tools/convert_graph_json_to_verl_sft.py` 的处理流程：
+`tools/convert_graph_json_to_trl_sft.py` 的处理流程：
 
 1. **Budget 推断**: 从文件路径的目录名提取（`data/high/` → high, `data/mid/` → mid）
 2. **System prompt**: 动态填入 budget，如 `"analyze the problem under a high compute budget"`
@@ -95,63 +93,66 @@ bash scripts/run_sft_qwen3_4b_lora.sh
 | `source_line_number` | int | 原始数据中的行号 |
 | `source_file` | str | 来源文件名 |
 
+TRL 的 `SFTTrainer` 会自动识别 `messages` 列为 conversational 格式，应用 tokenizer 的 chat template，并对 assistant 部分计算 loss（mask 掉 system/user 部分）。
+
 ### 数据检查
 
 `tools/inspect_sft_batch.py` 检查项：
 - assistant message 是否为合法 JSON
 - 解析出的 `selected_mode` 是否和行级字段一致
-- 每条样本的 token 长度（使用 tokenizer 的 `apply_chat_template`）
+- 每条样本的 token 长度
 
 ## 3. Checkpoint 处理
 
 ### 存储结构
 
+TRL 保存的是**独立的 LoRA adapter**，不是合并后的全模型：
+
 ```
 checkpoints/qwen3_4b_graph_planner_lora/
-├── latest_checkpointed_iteration.txt   # 记录最新 step 号
-└── global_step_N/
-    ├── model_world_size_1_rank_0.pt    # FSDP 分片模型状态 (含 LoRA 参数)
-    ├── optim_world_size_1_rank_0.pt    # 优化器状态
-    ├── extra_state_world_size_1_rank_0.pt  # lr scheduler 等
-    ├── data.pt                         # dataloader 状态 (用于续训)
-    ├── fsdp_config.json
-    └── huggingface/                    # 已 merge 的完整 HF 格式模型
-        ├── config.json
-        ├── model-00001-of-00002.safetensors
-        ├── model-00002-of-00002.safetensors
-        ├── tokenizer.json
-        └── ...
+├── adapter_config.json            # LoRA 配置 (rank, alpha, target_modules)
+├── adapter_model.safetensors      # LoRA 权重 (~132MB)
+├── tokenizer.json
+├── tokenizer_config.json
+├── chat_template.jinja
+├── training_args.bin
+├── README.md                       # 自动生成的 model card
+└── checkpoint-N/                   # 训练中间 checkpoint (按 save_steps 保存)
+    └── ...
 ```
-
-**重要**: `huggingface/` 子目录里的是 **LoRA 已合并回 base 的完整模型**（约 8.4GB），不是独立的 adapter 文件。verl 在 checkpoint 时自动做了 merge。
 
 ### 续训
 
-将 `RESUME_MODE` 设为 `auto`（从最新 checkpoint 自动恢复）或 `resume_path`（指定路径）：
-
 ```bash
-RESUME_MODE=auto bash scripts/run_sft_qwen3_4b_lora.sh
+RESUME_CHECKPOINT=./checkpoints/qwen3_4b_graph_planner_lora/checkpoint-N \
+bash scripts/run_sft_qwen3_4b_lora.sh
 ```
 
-verl 会从 `checkpoints/qwen3_4b_graph_planner_lora/latest_checkpointed_iteration.txt` 读取最新 step，加载 model/optimizer/dataloader 状态继续训练。
+或直接用 Python 脚本：
+```bash
+python3 scripts/train_sft.py --resume_from_checkpoint ./checkpoints/qwen3_4b_graph_planner_lora/checkpoint-N
+```
 
-### 用 checkpoint 做推理
-
-`huggingface/` 子目录是标准 HF 格式，可以直接用 transformers 加载：
+### 用 LoRA checkpoint 做推理
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
-# system prompt 必须和训练时一致，复用转换脚本中的定义
-from tools.convert_graph_json_to_verl_sft import build_system_prompt
+from peft import PeftModel
+# system prompt 必须和训练时一致
+from tools.convert_graph_json_to_trl_sft import build_system_prompt
 
-model_path = "./checkpoints/qwen3_4b_graph_planner_lora/global_step_N/huggingface"
-tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
-model = AutoModelForCausalLM.from_pretrained(
-    model_path,
-    torch_dtype="auto",
+base_model_name = "Qwen/Qwen3-4B"
+adapter_path = "./checkpoints/qwen3_4b_graph_planner_lora"
+
+tokenizer = AutoTokenizer.from_pretrained(adapter_path, trust_remote_code=True)
+base_model = AutoModelForCausalLM.from_pretrained(
+    base_model_name,
+    dtype="auto",
     device_map="auto",
     trust_remote_code=True,
 )
+model = PeftModel.from_pretrained(base_model, adapter_path)
+model.eval()
 
 budget = "mid"  # 或 "high"
 messages = [
@@ -164,13 +165,19 @@ outputs = model.generate(**inputs, max_new_tokens=2048)
 print(tokenizer.decode(outputs[0][inputs.input_ids.shape[-1]:], skip_special_tokens=True))
 ```
 
-不需要额外安装 peft 或加载 adapter——checkpoint 已经是合并后的完整模型。
+**如果需要合并 LoRA 回 base 模型**（方便部署到不支持 PEFT 的推理引擎）：
 
-system prompt 的完整定义在 `tools/convert_graph_json_to_verl_sft.py` 的 `SYSTEM_PROMPT_TEMPLATE` 常量中，`build_system_prompt(budget)` 会将 `{budget}` 替换为实际值（"mid" 或 "high"）。推理时必须使用和训练时一致的 prompt，否则输出质量会下降。
+```python
+merged_model = model.merge_and_unload()
+merged_model.save_pretrained("./merged_model")
+tokenizer.save_pretrained("./merged_model")
+```
+
+system prompt 的完整定义在 `tools/convert_graph_json_to_trl_sft.py` 的 `SYSTEM_PROMPT_TEMPLATE` 常量中，`build_system_prompt(budget)` 会将 `{budget}` 替换为实际值（"mid" 或 "high"）。推理时必须使用和训练时一致的 prompt，否则输出质量会下降。
 
 ## 4. 故障排除
 
-（README 已覆盖：模型下载失败、GPU OOM、flash-attn 编译失败、FSDP warning。以下是补充。）
+（README 已覆盖：模型下载失败、GPU OOM、flash-attn 编译失败。以下是补充。）
 
 **模型缓存损坏（下载中断后再次运行报错）**
 
@@ -181,14 +188,6 @@ rm -rf ~/.cache/huggingface/hub/models--Qwen--Qwen3-4B
 # 重新运行训练，会自动重新下载
 ```
 
-**transformers 被意外升级到不兼容版本**
-
-```bash
-pip install "transformers>=4.53,<5.0" --force-reinstall
-```
-
-`requirements.txt` 已 pin 了版本范围，正常 `pip install -r requirements.txt` 不会超出。但如果手动 `pip install transformers` 或安装了其他包导致升级，用上面的命令强制回退。
-
 **CUDA 不可见（`nvidia-smi` 报错）**
 
 检查顺序：
@@ -198,12 +197,11 @@ pip install "transformers>=4.53,<5.0" --force-reinstall
 
 **wandb 报错或要求登录**
 
-如果不需要 wandb logging：
+训练脚本默认设置 `report_to="none"`，不会调 wandb。如果你想启用 wandb logging：
 ```bash
-export WANDB_MODE=disabled
+export WANDB_API_KEY=<你的key>
+# 然后修改 scripts/train_sft.py 中 sft_config 的 report_to="wandb"
 ```
-
-训练脚本默认 `trainer.logger=console`，不会主动调 wandb。
 
 **训练第一个 step 卡很久**
 
@@ -216,14 +214,18 @@ export WANDB_MODE=disabled
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
 ```
 
-`setup.sh` 已自动处理。如果手动安装，务必加这个参数。
+`setup.sh` 已自动处理。
+
+**TRL `warmup_ratio is deprecated` 警告**
+
+TRL 1.0 把 `warmup_ratio` 标记为 deprecated（将在 v5.2 移除），建议用 `warmup_steps`。当前版本仍可用，警告可忽略。
 
 ## 5. 项目演进上下文
 
 本 SFT pipeline 是 NPR-Select 项目的 **Stage A: Operator Graph SFT**。
 
 后续阶段：
-- **Stage B**: Graph Preference Learning（在 utility gap 明显的图对上做 DPO/ORPO）
+- **Stage B**: Graph Preference Learning（在 utility gap 明显的图对上做 DPO/ORPO，TRL 的 `DPOTrainer` 可直接复用）
 - **Stage C**: Branch-Aware RL（带反事实分支 credit 的强化学习）
 
 详细研究路线见 `docs/research/GPT最终方案.md`。
