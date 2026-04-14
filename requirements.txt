@@ -1,0 +1,37 @@
+# PR_SFT_F 完整依赖
+# 适用于: Python 3.10+, CUDA 12.x, NVIDIA 驱动 >= 560
+#
+# 安装方式:
+#   bash setup.sh
+# 或手动:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
+
+# === Core: PyTorch + CUDA 12.6 ===
+torch==2.7.1
+torchvision==0.22.1
+torchaudio==2.7.1
+
+# === TRL SFT trainer ===
+trl>=1.0.0
+peft>=0.17.0
+accelerate>=1.9.0
+
+# === Transformers ecosystem ===
+transformers>=4.53.0
+datasets>=4.0.0
+tokenizers>=0.21.0
+safetensors>=0.5.0
+huggingface-hub>=0.33.0
+hf-transfer>=0.1.8
+
+# === Data utilities ===
+pandas>=2.0.0
+pyarrow>=19.0.0
+numpy>=1.26.0
+
+# === Optional: logging ===
+wandb>=0.21.0
+
+# === flash-attn (需要单独安装, 见 setup.sh) ===
+# flash-attn 无法直接通过 requirements.txt 安装 (需要匹配 CUDA + torch 版本的预编译 wheel)
+# 安装命令见 setup.sh
