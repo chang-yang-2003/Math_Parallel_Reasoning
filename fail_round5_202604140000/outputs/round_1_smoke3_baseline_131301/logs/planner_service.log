@@ -1,0 +1,165 @@
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+INFO 04-14 12:38:50 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:38:53 [api_server.py:1839] vLLM API server version 0.11.0
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:38:53 [utils.py:233] non-default args: {'model_tag': '/root/autodl-tmp/models/qwen3-4b-instruct', 'host': '0.0.0.0', 'port': 8100, 'lora_modules': [LoRAModulePath(name='planner', path='outputs/round_1/runtime/planner_checkpoint/final_adapter', base_model_name=None)], 'model': '/root/autodl-tmp/models/qwen3-4b-instruct', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 8192, 'served_model_name': ['planner'], 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.85, 'enable_lora': True, 'max_num_batched_tokens': 8192, 'max_num_seqs': 32}
+[1;36m(APIServer pid=470937)[0;0m The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:38:53 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+[1;36m(APIServer pid=470937)[0;0m `torch_dtype` is deprecated! Use `dtype` instead!
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:38:53 [model.py:1510] Using max model len 8192
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:38:53 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=8192.
+[1;36m(APIServer pid=470937)[0;0m WARNING 04-14 12:38:53 [lora.py:92] `lora_extra_vocab_size` is deprecated and will be removed in v0.12.0. Additional vocabulary support for LoRA adapters is being phased out.
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+INFO 04-14 12:38:56 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=471078)[0;0m INFO 04-14 12:38:59 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=471078)[0;0m INFO 04-14 12:38:59 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='/root/autodl-tmp/models/qwen3-4b-instruct', speculative_config=None, tokenizer='/root/autodl-tmp/models/qwen3-4b-instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=planner, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":64,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=471078)[0;0m INFO 04-14 12:38:59 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1], buffer_handle=(2, 16777216, 10, 'psm_5078943d'), local_subscribe_addr='ipc:///tmp/7e89682b-6763-4db4-aeb6-b6c28f9ed73e', remote_subscribe_addr=None, remote_addr_ipv6=False)
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+INFO 04-14 12:39:01 [__init__.py:216] Automatically detected platform cuda.
+INFO 04-14 12:39:01 [__init__.py:216] Automatically detected platform cuda.
+W0414 12:39:05.144000 471215 site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W0414 12:39:05.144000 471215 site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+W0414 12:39:05.198000 471216 site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W0414 12:39:05.198000 471216 site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+INFO 04-14 12:39:05 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_c68a1a4f'), local_subscribe_addr='ipc:///tmp/d857facf-7204-43eb-b11e-eb281294b780', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 04-14 12:39:05 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_25eaf2ca'), local_subscribe_addr='ipc:///tmp/3fbefd1c-a4dc-466e-90b5-b14f130bd304', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank [Gloo] Rank 10 is connected to  is connected to 11 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 11
+
+[Gloo] Rank 0 is connected to 1[Gloo] Rank  peer ranks. 1Expected number of connected peer ranks is :  is connected to 11
+ peer ranks. Expected number of connected peer ranks is : 1
+INFO 04-14 12:39:05 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 04-14 12:39:05 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 04-14 12:39:05 [pynccl.py:103] vLLM is using nccl==2.27.3
+INFO 04-14 12:39:05 [pynccl.py:103] vLLM is using nccl==2.27.3
+WARNING 04-14 12:39:05 [symm_mem.py:58] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+WARNING 04-14 12:39:05 [symm_mem.py:58] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+INFO 04-14 12:39:05 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 04-14 12:39:05 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 04-14 12:39:05 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1], buffer_handle=(1, 4194304, 6, 'psm_e21b10dd'), local_subscribe_addr='ipc:///tmp/9e38d7ea-adc4-484d-a86b-0be60db1452a', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank [Gloo] Rank 10 is connected to  is connected to 11 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 11
+
+INFO 04-14 12:39:05 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 04-14 12:39:05 [pynccl.py:103] vLLM is using nccl==2.27.3
+INFO 04-14 12:39:05 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 04-14 12:39:05 [pynccl.py:103] vLLM is using nccl==2.27.3
+INFO 04-14 12:39:05 [parallel_state.py:1208] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 04-14 12:39:05 [parallel_state.py:1208] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 04-14 12:39:06 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 04-14 12:39:06 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:06 [gpu_model_runner.py:2602] Starting to load model /root/autodl-tmp/models/qwen3-4b-instruct...
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:06 [gpu_model_runner.py:2602] Starting to load model /root/autodl-tmp/models/qwen3-4b-instruct...
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:06 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:06 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:06 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:06 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=471215)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+[1;36m(Worker_TP0 pid=471215)[0;0m Loading safetensors checkpoint shards:  33% Completed | 1/3 [00:00<00:00,  2.48it/s]
+[1;36m(Worker_TP0 pid=471215)[0;0m Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:00<00:00,  3.77it/s]
+[1;36m(Worker_TP0 pid=471215)[0;0m Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:00<00:00,  3.58it/s]
+[1;36m(Worker_TP0 pid=471215)[0;0m 
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:07 [default_loader.py:267] Loading weights took 0.91 seconds
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:07 [punica_selector.py:19] Using PunicaWrapperGPU.
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:07 [default_loader.py:267] Loading weights took 0.97 seconds
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:07 [punica_selector.py:19] Using PunicaWrapperGPU.
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:08 [gpu_model_runner.py:2653] Model loading took 3.9074 GiB and 1.089523 seconds
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:08 [gpu_model_runner.py:2653] Model loading took 3.9074 GiB and 1.143783 seconds
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:15 [backends.py:548] Using cache directory: /root/.cache/vllm/torch_compile_cache/7c7f4e922a/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:15 [backends.py:548] Using cache directory: /root/.cache/vllm/torch_compile_cache/7c7f4e922a/rank_1_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:15 [backends.py:559] Dynamo bytecode transform time: 6.96 s
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:15 [backends.py:559] Dynamo bytecode transform time: 6.97 s
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:19 [backends.py:197] Cache the graph for dynamic shape for later use
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:19 [backends.py:197] Cache the graph for dynamic shape for later use
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:39:43 [backends.py:218] Compiling a graph for dynamic shape takes 27.57 s
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:39:43 [backends.py:218] Compiling a graph for dynamic shape takes 27.57 s
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:40:07 [monitor.py:34] torch.compile takes 34.54 s in total
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:40:07 [monitor.py:34] torch.compile takes 34.54 s in total
+[1;36m(EngineCore_DP0 pid=471078)[0;0m INFO 04-14 12:40:08 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:40:08 [gpu_worker.py:298] Available KV cache memory: 76.20 GiB
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:40:08 [gpu_worker.py:298] Available KV cache memory: 76.20 GiB
+[1;36m(EngineCore_DP0 pid=471078)[0;0m INFO 04-14 12:40:09 [kv_cache_utils.py:1087] GPU KV cache size: 1,109,760 tokens
+[1;36m(EngineCore_DP0 pid=471078)[0;0m INFO 04-14 12:40:09 [kv_cache_utils.py:1091] Maximum concurrency for 8,192 tokens per request: 135.47x
+[1;36m(EngineCore_DP0 pid=471078)[0;0m INFO 04-14 12:40:09 [kv_cache_utils.py:1087] GPU KV cache size: 1,109,760 tokens
+[1;36m(EngineCore_DP0 pid=471078)[0;0m INFO 04-14 12:40:09 [kv_cache_utils.py:1091] Maximum concurrency for 8,192 tokens per request: 135.47x
+[1;36m(Worker_TP0 pid=471215)[0;0m [1;36m(Worker_TP1 pid=471216)[0;0m 2026-04-14 12:40:09,096 - INFO - autotuner.py:256 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-04-14 12:40:09,096 - INFO - autotuner.py:256 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[1;36m(Worker_TP1 pid=471216)[0;0m 2026-04-14 12:40:09,350 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process ends
+[1;36m(Worker_TP0 pid=471215)[0;0m 2026-04-14 12:40:09,350 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process ends
+[1;36m(Worker_TP0 pid=471215)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|                                                                                            | 0/11 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   9%|███████▋                                                                            | 1/11 [00:00<00:08,  1.14it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|███████████████▎                                                                    | 2/11 [00:02<00:13,  1.51s/it]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  36%|██████████████████████████████▌                                                     | 4/11 [00:02<00:04,  1.65it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|█████████████████████████████████████████████▊                                      | 6/11 [00:03<00:01,  2.81it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|█████████████████████████████████████████████████████████████                       | 8/11 [00:03<00:00,  4.17it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  91%|███████████████████████████████████████████████████████████████████████████▍       | 10/11 [00:03<00:00,  5.65it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|███████████████████████████████████████████████████████████████████████████████████| 11/11 [00:06<00:00,  1.82it/s]
+[1;36m(Worker_TP0 pid=471215)[0;0m Capturing CUDA graphs (decode, FULL):   0%|                                                                                                                | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  14%|██████████████▊                                                                                         | 1/7 [00:00<00:00,  6.34it/s]Capturing CUDA graphs (decode, FULL):  43%|████████████████████████████████████████████▌                                                           | 3/7 [00:00<00:00, 11.03it/s]Capturing CUDA graphs (decode, FULL):  71%|██████████████████████████████████████████████████████████████████████████▎                             | 5/7 [00:00<00:00, 12.70it/s]Capturing CUDA graphs (decode, FULL): 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 7/7 [00:00<00:00, 13.71it/s]Capturing CUDA graphs (decode, FULL): 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 7/7 [00:00<00:00, 12.56it/s]
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:40:16 [custom_all_reduce.py:203] Registering 1314 cuda graph addresses
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:40:16 [custom_all_reduce.py:203] Registering 1314 cuda graph addresses
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:40:16 [gpu_model_runner.py:3480] Graph capturing finished in 7 secs, took -0.30 GiB
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:40:16 [gpu_model_runner.py:3480] Graph capturing finished in 7 secs, took -0.30 GiB
+[1;36m(EngineCore_DP0 pid=471078)[0;0m INFO 04-14 12:40:16 [core.py:210] init engine (profile, create kv cache, warmup model) took 68.74 seconds
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 69360
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [api_server.py:1634] Supported_tasks: ['generate']
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [serving_models.py:162] Loaded new LoRA adapter: name 'planner', path 'outputs/round_1/runtime/planner_checkpoint/final_adapter'
+[1;36m(APIServer pid=470937)[0;0m WARNING 04-14 12:40:17 [model.py:1389] Default sampling parameters have been overridden by the model's Hugging Face generation config recommended from the model creator. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [serving_responses.py:137] Using default chat sampling params from model: {'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [serving_chat.py:139] Using default chat sampling params from model: {'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [serving_completion.py:76] Using default completion sampling params from model: {'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [api_server.py:1912] Starting vLLM API server 0 on http://0.0.0.0:8100
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:34] Available routes are:
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /openapi.json, Methods: GET, HEAD
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /docs, Methods: GET, HEAD
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /redoc, Methods: GET, HEAD
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /health, Methods: GET
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /load, Methods: GET
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /ping, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /ping, Methods: GET
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /tokenize, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /detokenize, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/models, Methods: GET
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /version, Methods: GET
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/responses, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/responses/{response_id}, Methods: GET
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/responses/{response_id}/cancel, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/chat/completions, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/completions, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/embeddings, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /pooling, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /classify, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /score, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/score, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/audio/transcriptions, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/audio/translations, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /rerank, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v1/rerank, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /v2/rerank, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /scale_elastic_ep, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /is_scaling_elastic_ep, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /invocations, Methods: POST
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:17 [launcher.py:42] Route: /metrics, Methods: GET
+[1;36m(APIServer pid=470937)[0;0m INFO:     Started server process [470937]
+[1;36m(APIServer pid=470937)[0;0m INFO:     Waiting for application startup.
+[1;36m(APIServer pid=470937)[0;0m INFO:     Application startup complete.
+[1;36m(APIServer pid=470937)[0;0m INFO:     127.0.0.1:58124 - "GET /health HTTP/1.1" 200 OK
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:18 [chat_utils.py:560] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[1;36m(APIServer pid=470937)[0;0m WARNING 04-14 12:40:18 [processor.py:215] vLLM has deprecated support for supporting different tokenizers for different LoRAs. By default, vLLM uses base model's tokenizer. If you are using a LoRA with its own tokenizer, consider specifying `--tokenizer [lora_path]` to use the LoRA tokenizer.
+[1;36m(APIServer pid=470937)[0;0m INFO:     127.0.0.1:58190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=470937)[0;0m INFO:     127.0.0.1:58176 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=470937)[0;0m INFO:     127.0.0.1:58134 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=470937)[0;0m INFO:     127.0.0.1:58198 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=470937)[0;0m INFO:     127.0.0.1:58152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=470937)[0;0m INFO:     127.0.0.1:58132 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:27 [loggers.py:127] Engine 000: Avg prompt throughput: 491.7 tokens/s, Avg generation throughput: 904.6 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.3%, Prefix cache hit rate: 76.9%
+[1;36m(APIServer pid=470937)[0;0m INFO:     127.0.0.1:58164 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=470937)[0;0m INFO:     127.0.0.1:58144 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=470937)[0;0m INFO 04-14 12:40:29 [launcher.py:99] Shutting down FastAPI HTTP server.
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:40:29 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP0 pid=471215)[0;0m INFO 04-14 12:40:29 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP1 pid=471216)[0;0m INFO 04-14 12:40:29 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(APIServer pid=470937)[0;0m INFO:     Shutting down
+[1;36m(APIServer pid=470937)[0;0m INFO:     Waiting for application shutdown.
+[1;36m(APIServer pid=470937)[0;0m INFO:     Application shutdown complete.

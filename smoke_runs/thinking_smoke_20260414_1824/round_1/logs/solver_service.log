@@ -1,0 +1,208 @@
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+INFO 04-14 18:31:20 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:31:24 [api_server.py:1839] vLLM API server version 0.11.0
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:31:24 [utils.py:233] non-default args: {'model_tag': '/root/autodl-tmp/models/Qwen3-4B-Thinking-2507', 'host': '0.0.0.0', 'port': 8102, 'model': '/root/autodl-tmp/models/Qwen3-4B-Thinking-2507', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['solver'], 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.85, 'max_num_batched_tokens': 8192, 'max_num_seqs': 32}
+[1;36m(APIServer pid=735104)[0;0m The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:31:24 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+[1;36m(APIServer pid=735104)[0;0m `torch_dtype` is deprecated! Use `dtype` instead!
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:31:24 [model.py:1510] Using max model len 16384
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:31:24 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=8192.
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+INFO 04-14 18:31:27 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=735244)[0;0m INFO 04-14 18:31:30 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=735244)[0;0m INFO 04-14 18:31:30 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='/root/autodl-tmp/models/Qwen3-4B-Thinking-2507', speculative_config=None, tokenizer='/root/autodl-tmp/models/Qwen3-4B-Thinking-2507', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=solver, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":64,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=735244)[0;0m INFO 04-14 18:31:30 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1], buffer_handle=(2, 16777216, 10, 'psm_6a6a8679'), local_subscribe_addr='ipc:///tmp/9402001b-c6de-4862-a56f-932125687f77', remote_subscribe_addr=None, remote_addr_ipv6=False)
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+INFO 04-14 18:31:32 [__init__.py:216] Automatically detected platform cuda.
+INFO 04-14 18:31:32 [__init__.py:216] Automatically detected platform cuda.
+W0414 18:31:36.468000 735384 site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W0414 18:31:36.468000 735384 site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+W0414 18:31:36.478000 735385 site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W0414 18:31:36.478000 735385 site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+INFO 04-14 18:31:36 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_29429ec0'), local_subscribe_addr='ipc:///tmp/49fbd6ed-88b5-4561-8bb3-4d1c8f1e757d', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 04-14 18:31:36 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_4ecdf354'), local_subscribe_addr='ipc:///tmp/c2ad338f-6292-4fca-bba2-16ae43497c27', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+INFO 04-14 18:31:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 04-14 18:31:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 04-14 18:31:36 [pynccl.py:103] vLLM is using nccl==2.27.3
+INFO 04-14 18:31:36 [pynccl.py:103] vLLM is using nccl==2.27.3
+WARNING 04-14 18:31:37 [symm_mem.py:58] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+WARNING 04-14 18:31:37 [symm_mem.py:58] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+INFO 04-14 18:31:37 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 04-14 18:31:37 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 04-14 18:31:37 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1], buffer_handle=(1, 4194304, 6, 'psm_e0a90fb0'), local_subscribe_addr='ipc:///tmp/ee703a39-be53-48ae-aa8c-2b5c13927f72', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+INFO 04-14 18:31:37 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 04-14 18:31:37 [pynccl.py:103] vLLM is using nccl==2.27.3
+INFO 04-14 18:31:37 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 04-14 18:31:37 [pynccl.py:103] vLLM is using nccl==2.27.3
+INFO 04-14 18:31:37 [parallel_state.py:1208] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 04-14 18:31:37 [parallel_state.py:1208] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 04-14 18:31:37 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 04-14 18:31:37 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:31:37 [gpu_model_runner.py:2602] Starting to load model /root/autodl-tmp/models/Qwen3-4B-Thinking-2507...
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:31:37 [gpu_model_runner.py:2602] Starting to load model /root/autodl-tmp/models/Qwen3-4B-Thinking-2507...
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:31:37 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:31:37 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:31:37 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:31:37 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=735384)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+[1;36m(Worker_TP0 pid=735384)[0;0m Loading safetensors checkpoint shards:  33% Completed | 1/3 [00:00<00:00,  2.36it/s]
+[1;36m(Worker_TP0 pid=735384)[0;0m Loading safetensors checkpoint shards:  67% Completed | 2/3 [00:00<00:00,  4.26it/s]
+[1;36m(Worker_TP0 pid=735384)[0;0m Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:00<00:00,  3.27it/s]
+[1;36m(Worker_TP0 pid=735384)[0;0m Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:00<00:00,  3.27it/s]
+[1;36m(Worker_TP0 pid=735384)[0;0m 
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:31:38 [default_loader.py:267] Loading weights took 1.03 seconds
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:31:39 [default_loader.py:267] Loading weights took 1.11 seconds
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:31:39 [gpu_model_runner.py:2653] Model loading took 3.8667 GiB and 1.168932 seconds
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:31:39 [gpu_model_runner.py:2653] Model loading took 3.8667 GiB and 1.257460 seconds
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:31:44 [backends.py:548] Using cache directory: /root/.cache/vllm/torch_compile_cache/0f91c6ab91/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:31:44 [backends.py:559] Dynamo bytecode transform time: 4.45 s
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:31:44 [backends.py:548] Using cache directory: /root/.cache/vllm/torch_compile_cache/0f91c6ab91/rank_1_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:31:44 [backends.py:559] Dynamo bytecode transform time: 4.53 s
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:31:47 [backends.py:197] Cache the graph for dynamic shape for later use
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:31:47 [backends.py:197] Cache the graph for dynamic shape for later use
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:32:02 [backends.py:218] Compiling a graph for dynamic shape takes 18.18 s
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:32:03 [backends.py:218] Compiling a graph for dynamic shape takes 18.76 s
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:32:20 [monitor.py:34] torch.compile takes 22.71 s in total
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:32:20 [monitor.py:34] torch.compile takes 23.21 s in total
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:32:21 [gpu_worker.py:298] Available KV cache memory: 76.25 GiB
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:32:21 [gpu_worker.py:298] Available KV cache memory: 76.25 GiB
+[1;36m(EngineCore_DP0 pid=735244)[0;0m INFO 04-14 18:32:22 [kv_cache_utils.py:1087] GPU KV cache size: 1,110,384 tokens
+[1;36m(EngineCore_DP0 pid=735244)[0;0m INFO 04-14 18:32:22 [kv_cache_utils.py:1091] Maximum concurrency for 16,384 tokens per request: 67.77x
+[1;36m(EngineCore_DP0 pid=735244)[0;0m INFO 04-14 18:32:22 [kv_cache_utils.py:1087] GPU KV cache size: 1,110,384 tokens
+[1;36m(EngineCore_DP0 pid=735244)[0;0m INFO 04-14 18:32:22 [kv_cache_utils.py:1091] Maximum concurrency for 16,384 tokens per request: 67.77x
+[1;36m(Worker_TP1 pid=735385)[0;0m 2026-04-14 18:32:22,040 - INFO - autotuner.py:256 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[1;36m(Worker_TP0 pid=735384)[0;0m 2026-04-14 18:32:22,040 - INFO - autotuner.py:256 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[1;36m(Worker_TP1 pid=735385)[0;0m 2026-04-14 18:32:22,275 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process ends
+[1;36m(Worker_TP0 pid=735384)[0;0m 2026-04-14 18:32:22,275 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process ends
+[1;36m(Worker_TP0 pid=735384)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%| | 0/11 [00:00<?,Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  36%|▎| 4/11 [00:00<00Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|▋| 8/11 [00:00<00Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|█| 11/11 [00:00<0
+[1;36m(Worker_TP0 pid=735384)[0;0m Capturing CUDA graphs (decode, FULL):   0%|              | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  43%|██▌   | 3/7 [00:00<00:00, 24.68it/s][1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:32:23 [custom_all_reduce.py:203] Registering 1314 cuda graph addresses
+Capturing CUDA graphs (decode, FULL): 100%|██████| 7/7 [00:00<00:00, 32.35it/s]
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:32:23 [custom_all_reduce.py:203] Registering 1314 cuda graph addresses
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:32:23 [gpu_model_runner.py:3480] Graph capturing finished in 1 secs, took -0.33 GiB
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:32:23 [gpu_model_runner.py:3480] Graph capturing finished in 1 secs, took -0.33 GiB
+[1;36m(EngineCore_DP0 pid=735244)[0;0m INFO 04-14 18:32:23 [core.py:210] init engine (profile, create kv cache, warmup model) took 44.04 seconds
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 69399
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [api_server.py:1634] Supported_tasks: ['generate']
+[1;36m(APIServer pid=735104)[0;0m WARNING 04-14 18:32:24 [model.py:1389] Default sampling parameters have been overridden by the model's Hugging Face generation config recommended from the model creator. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [serving_responses.py:137] Using default chat sampling params from model: {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [serving_chat.py:139] Using default chat sampling params from model: {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [serving_completion.py:76] Using default completion sampling params from model: {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [api_server.py:1912] Starting vLLM API server 0 on http://0.0.0.0:8102
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:34] Available routes are:
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /openapi.json, Methods: GET, HEAD
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /docs, Methods: GET, HEAD
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /redoc, Methods: GET, HEAD
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /health, Methods: GET
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /load, Methods: GET
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /ping, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /ping, Methods: GET
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /tokenize, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /detokenize, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/models, Methods: GET
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /version, Methods: GET
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/responses, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/responses/{response_id}, Methods: GET
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/responses/{response_id}/cancel, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/chat/completions, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/completions, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/embeddings, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /pooling, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /classify, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /score, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/score, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/audio/transcriptions, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/audio/translations, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /rerank, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v1/rerank, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /v2/rerank, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /scale_elastic_ep, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /is_scaling_elastic_ep, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /invocations, Methods: POST
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:24 [launcher.py:42] Route: /metrics, Methods: GET
+[1;36m(APIServer pid=735104)[0;0m INFO:     Started server process [735104]
+[1;36m(APIServer pid=735104)[0;0m INFO:     Waiting for application startup.
+[1;36m(APIServer pid=735104)[0;0m INFO:     Application startup complete.
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:48614 - "GET /health HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:25 [chat_utils.py:560] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:34 [loggers.py:127] Engine 000: Avg prompt throughput: 223.4 tokens/s, Avg generation throughput: 1107.0 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.1%, Prefix cache hit rate: 52.8%
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:44 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1142.3 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.2%, Prefix cache hit rate: 52.8%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:48624 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:48650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:48644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:32:54 [loggers.py:127] Engine 000: Avg prompt throughput: 97.9 tokens/s, Avg generation throughput: 1071.9 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.1%, Prefix cache hit rate: 53.2%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:48634 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:33:04 [loggers.py:127] Engine 000: Avg prompt throughput: 35.3 tokens/s, Avg generation throughput: 1050.0 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.7%, Prefix cache hit rate: 52.0%
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:33:14 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 988.6 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.6%, Prefix cache hit rate: 52.0%
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:33:24 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 931.9 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.4%, Prefix cache hit rate: 52.0%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:59816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:48628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:48658 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:48674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:48686 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:59848 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:33:34 [loggers.py:127] Engine 000: Avg prompt throughput: 190.0 tokens/s, Avg generation throughput: 1065.2 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.7%, Prefix cache hit rate: 64.2%
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:33:44 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1059.9 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.6%, Prefix cache hit rate: 64.2%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:43344 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:34898 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:33:54 [loggers.py:127] Engine 000: Avg prompt throughput: 60.8 tokens/s, Avg generation throughput: 1011.2 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.6%, Prefix cache hit rate: 65.9%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:59832 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:34:04 [loggers.py:127] Engine 000: Avg prompt throughput: 37.6 tokens/s, Avg generation throughput: 1025.9 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 67.8%
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:34:14 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 979.9 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.6%, Prefix cache hit rate: 67.8%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:39140 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:34:24 [loggers.py:127] Engine 000: Avg prompt throughput: 23.1 tokens/s, Avg generation throughput: 952.4 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.9%, Prefix cache hit rate: 67.6%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:39152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:39164 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:39180 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:39194 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:34:34 [loggers.py:127] Engine 000: Avg prompt throughput: 125.2 tokens/s, Avg generation throughput: 958.6 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.8%, Prefix cache hit rate: 72.2%
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:34:44 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1054.3 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.7%, Prefix cache hit rate: 72.2%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:42304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:34:54 [loggers.py:127] Engine 000: Avg prompt throughput: 25.6 tokens/s, Avg generation throughput: 989.9 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.2%, Prefix cache hit rate: 71.7%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:44496 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:44498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:44510 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:35:04 [loggers.py:127] Engine 000: Avg prompt throughput: 98.4 tokens/s, Avg generation throughput: 1029.3 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.9%, Prefix cache hit rate: 74.5%
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:35:14 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1039.2 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.9%, Prefix cache hit rate: 74.5%
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:35:24 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 975.7 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.8%, Prefix cache hit rate: 74.5%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:49174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:35:34 [loggers.py:127] Engine 000: Avg prompt throughput: 22.9 tokens/s, Avg generation throughput: 932.5 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.2%, Prefix cache hit rate: 74.2%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:36166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:36168 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:36178 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:36190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:35:44 [loggers.py:127] Engine 000: Avg prompt throughput: 51.4 tokens/s, Avg generation throughput: 853.7 tokens/s, Running: 6 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.0%, Prefix cache hit rate: 73.2%
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:35:54 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 791.3 tokens/s, Running: 6 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.7%, Prefix cache hit rate: 73.2%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:49182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:49198 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:36:04 [loggers.py:127] Engine 000: Avg prompt throughput: 25.0 tokens/s, Avg generation throughput: 736.5 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.9%, Prefix cache hit rate: 73.8%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:38896 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:54156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:54152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:54140 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:36:14 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 357.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 73.8%
+[1;36m(APIServer pid=735104)[0;0m INFO:     127.0.0.1:35802 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=735104)[0;0m INFO 04-14 18:36:20 [launcher.py:99] Shutting down FastAPI HTTP server.
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:36:20 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP0 pid=735384)[0;0m INFO 04-14 18:36:20 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP1 pid=735385)[0;0m INFO 04-14 18:36:20 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(APIServer pid=735104)[0;0m INFO:     Shutting down
+[1;36m(APIServer pid=735104)[0;0m INFO:     Waiting for application shutdown.
+[1;36m(APIServer pid=735104)[0;0m INFO:     Application shutdown complete.

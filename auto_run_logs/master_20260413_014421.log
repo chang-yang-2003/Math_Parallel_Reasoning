@@ -1,0 +1,13 @@
+[2026-04-13 01:44:21] === 阶段 0: 预检 ===
+[2026-04-13 01:44:21]   /Key 可用空间: 12844 GB
+[2026-04-13 01:44:21]   GPU 状态:
+index, memory.used [MiB], utilization.gpu [%]
+0, 0 MiB, 0 %
+1, 0 MiB, 0 %
+2, 0 MiB, 0 %
+3, 0 MiB, 0 %
+[2026-04-13 01:44:22]   清理可能的 ray/vllm 残留...
+[2026-04-13 01:44:27]   预检全部通过
+[2026-04-13 01:44:27] === 阶段 1: Planner SFT ===
+[2026-04-13 03:23:03]   SFT 产物: /home/wzy/PR_SFT_F/checkpoints/qwen3_1b7_graph_planner_lora/adapter_model.safetensors (67M)
+[2026-04-13 03:23:05] === 阶段 2: run_five_rounds ===

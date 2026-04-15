@@ -1,0 +1,5 @@
+2026-04-15 02:26:11,321 | INFO | project.pipeline.eval_aime_passk | Loaded 60 AIME problems from test_AIME/AIME_2024.parquet,test_AIME/AIME_2025.parquet
+2026-04-15 02:26:44,345 | INFO | project.pipeline.eval_aime_passk | Service direct ready at http://127.0.0.1:8110/health
+2026-04-15 02:27:08,726 | INFO | project.pipeline.eval_aime_passk | base_direct progress: 1/60
+2026-04-15 02:33:15,512 | INFO | project.pipeline.eval_aime_passk | base_direct progress: 10/60
+2026-04-15 02:40:53,261 | INFO | project.pipeline.eval_aime_passk | base_direct progress: 20/60

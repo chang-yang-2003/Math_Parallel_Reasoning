@@ -1,0 +1,1008 @@
+2026-04-14 00:10:38,944 | INFO | project.pipeline.run_one_round | Service verifier is ready at http://127.0.0.1:8101/health
+2026-04-14 00:10:38,944 | INFO | project.pipeline.run_one_round | Running: bash project/rl/run_planner_grpo_round.sh
+{
+  "output_file": "outputs/round_1/runtime/planner_checkpoint/verl_config.json",
+  "round_id": 1,
+  "base_model_path": "/root/autodl-tmp/models/qwen3-4b-instruct",
+  "init_lora_path": "checkpoints/qwen3_4b_graph_planner_lora",
+  "train_file": "outputs/round_1/runtime/planner_rl_subset.parquet",
+  "val_file": "outputs/round_1/runtime/planner_rl_subset.parquet",
+  "output_dir": "outputs/round_1/runtime/planner_checkpoint",
+  "group_size": 4,
+  "train_samples": 32,
+  "max_prompt_length": 2048,
+  "max_response_length": 1024,
+  "learning_rate": 1e-05,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "train_batch_size": 32,
+  "ppo_mini_batch_size": 32,
+  "ppo_micro_batch_size_per_gpu": 1,
+  "rollout_log_prob_micro_batch_size_per_gpu": 1,
+  "ref_log_prob_micro_batch_size_per_gpu": 1,
+  "ppo_epochs": 1,
+  "kl_loss_coef": 0.001,
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "gpu_memory_utilization": 0.72,
+  "max_num_seqs": 64,
+  "max_num_batched_tokens": 8192,
+  "save_freq": 5,
+  "total_epochs": 1
+}
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/root/autodl-tmp/verl_src/verl/workers/engine/mindspeed/transformer_impl.py:24: UserWarning: NPU not support router replay for now.
+  from verl.utils.megatron.router_replay_patch import RouterReplay
+ray init kwargs: {'num_cpus': None, 'runtime_env': {'env_vars': {'TOKENIZERS_PARALLELISM': 'true', 'NCCL_DEBUG': 'WARN', 'VLLM_LOGGING_LEVEL': 'WARN', 'VLLM_ALLOW_RUNTIME_LORA_UPDATING': 'true', 'CUDA_DEVICE_MAX_CONNECTIONS': '1', 'VLLM_DISABLE_COMPILE_CACHE': '1', 'HCCL_HOST_SOCKET_PORT_RANGE': 'auto', 'HCCL_NPU_SOCKET_PORT_RANGE': 'auto'}, 'working_dir': None}}
+2026-04-14 00:10:46,411	WARNING utils.py:458 -- Detecting docker specified CPUs. In previous versions of Ray, CPU detection in containers was incorrect. Please ensure that Ray has enough CPUs allocated. As a temporary workaround to revert to the prior behavior, set `RAY_USE_MULTIPROCESSING_CPU_COUNT=1` as an env var before starting Ray. Set the env var: `RAY_DISABLE_DOCKER_CPU_WARNING=1` to mute this warning.
+2026-04-14 00:10:47,599	INFO worker.py:2004 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/ray/_private/worker.py:2052: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+[36m(pid=59651)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+[36m(pid=59651)[0m   import pynvml  # type: ignore[import]
+[36m(TaskRunner pid=59651)[0m TaskRunner hostname: autodl-container-mr3q92uumz-efe01c87, PID: 59651
+[36m(TaskRunner pid=59651)[0m {'actor_rollout_ref': {'actor': {'_target_': 'verl.workers.config.FSDPActorConfig',
+[36m(TaskRunner pid=59651)[0m                                  'calculate_entropy': False,
+[36m(TaskRunner pid=59651)[0m                                  'calculate_sum_pi_squared': False,
+[36m(TaskRunner pid=59651)[0m                                  'checkpoint': {'_target_': 'verl.trainer.config.CheckpointConfig',
+[36m(TaskRunner pid=59651)[0m                                                 'async_save': False,
+[36m(TaskRunner pid=59651)[0m                                                 'load_contents': ['model',
+[36m(TaskRunner pid=59651)[0m                                                                   'extra'],
+[36m(TaskRunner pid=59651)[0m                                                 'mbridge_config': {},
+[36m(TaskRunner pid=59651)[0m                                                 'save_contents': ['model',
+[36m(TaskRunner pid=59651)[0m                                                                   'extra']},
+[36m(TaskRunner pid=59651)[0m                                  'clip_ratio': 0.2,
+[36m(TaskRunner pid=59651)[0m                                  'clip_ratio_c': 3.0,
+[36m(TaskRunner pid=59651)[0m                                  'clip_ratio_high': 0.2,
+[36m(TaskRunner pid=59651)[0m                                  'clip_ratio_low': 0.2,
+[36m(TaskRunner pid=59651)[0m                                  'data_loader_seed': 42,
+[36m(TaskRunner pid=59651)[0m                                  'entropy_checkpointing': False,
+[36m(TaskRunner pid=59651)[0m                                  'entropy_coeff': 0,
+[36m(TaskRunner pid=59651)[0m                                  'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=59651)[0m                                  'freeze_vision_tower': False,
+[36m(TaskRunner pid=59651)[0m                                  'fsdp_config': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunner pid=59651)[0m                                                  'dtype': 'bfloat16',
+[36m(TaskRunner pid=59651)[0m                                                  'entropy_checkpointing': False,
+[36m(TaskRunner pid=59651)[0m                                                  'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=59651)[0m                                                  'forward_only': False,
+[36m(TaskRunner pid=59651)[0m                                                  'forward_prefetch': False,
+[36m(TaskRunner pid=59651)[0m                                                  'fsdp_size': -1,
+[36m(TaskRunner pid=59651)[0m                                                  'full_determinism': False,
+[36m(TaskRunner pid=59651)[0m                                                  'model_dtype': 'fp32',
+[36m(TaskRunner pid=59651)[0m                                                  'offload_policy': False,
+[36m(TaskRunner pid=59651)[0m                                                  'optimizer_offload': True,
+[36m(TaskRunner pid=59651)[0m                                                  'param_offload': True,
+[36m(TaskRunner pid=59651)[0m                                                  'qat': {'_target_': 'verl.workers.config.QATEngineConfig',
+[36m(TaskRunner pid=59651)[0m                                                          'activation_observer': 'static_minmax',
+[36m(TaskRunner pid=59651)[0m                                                          'enable': False,
+[36m(TaskRunner pid=59651)[0m                                                          'group_size': 16,
+[36m(TaskRunner pid=59651)[0m                                                          'ignore_patterns': ['lm_head',
+[36m(TaskRunner pid=59651)[0m                                                                              'embed_tokens',
+[36m(TaskRunner pid=59651)[0m                                                                              're:.*mlp.gate$'],
+[36m(TaskRunner pid=59651)[0m                                                          'mode': 'w4a16',
+[36m(TaskRunner pid=59651)[0m                                                          'quantization_config_path': None},
+[36m(TaskRunner pid=59651)[0m                                                  'reshard_after_forward': True,
+[36m(TaskRunner pid=59651)[0m                                                  'seed': 42,
+[36m(TaskRunner pid=59651)[0m                                                  'strategy': 'fsdp',
+[36m(TaskRunner pid=59651)[0m                                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                                  'use_orig_params': False,
+[36m(TaskRunner pid=59651)[0m                                                  'use_torch_compile': True,
+[36m(TaskRunner pid=59651)[0m                                                  'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=59651)[0m                                  'grad_clip': 1.0,
+[36m(TaskRunner pid=59651)[0m                                  'kl_loss_coef': 0.001,
+[36m(TaskRunner pid=59651)[0m                                  'kl_loss_type': 'low_var_kl',
+[36m(TaskRunner pid=59651)[0m                                  'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=59651)[0m                                  'loss_scale_factor': None,
+[36m(TaskRunner pid=59651)[0m                                  'optim': {'_target_': 'verl.workers.config.FSDPOptimizerConfig',
+[36m(TaskRunner pid=59651)[0m                                            'betas': [0.9, 0.999],
+[36m(TaskRunner pid=59651)[0m                                            'clip_grad': 1.0,
+[36m(TaskRunner pid=59651)[0m                                            'lr': 1e-05,
+[36m(TaskRunner pid=59651)[0m                                            'lr_scheduler_type': 'constant',
+[36m(TaskRunner pid=59651)[0m                                            'lr_warmup_steps': -1,
+[36m(TaskRunner pid=59651)[0m                                            'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=59651)[0m                                            'min_lr_ratio': 0.0,
+[36m(TaskRunner pid=59651)[0m                                            'num_cycles': 0.5,
+[36m(TaskRunner pid=59651)[0m                                            'optimizer': 'AdamW',
+[36m(TaskRunner pid=59651)[0m                                            'optimizer_impl': 'torch.optim',
+[36m(TaskRunner pid=59651)[0m                                            'override_optimizer_config': None,
+[36m(TaskRunner pid=59651)[0m                                            'total_training_steps': -1,
+[36m(TaskRunner pid=59651)[0m                                            'warmup_style': None,
+[36m(TaskRunner pid=59651)[0m                                            'weight_decay': 0.01,
+[36m(TaskRunner pid=59651)[0m                                            'zero_indexed_step': True},
+[36m(TaskRunner pid=59651)[0m                                  'policy_loss': {'_target_': 'verl.workers.config.PolicyLossConfig',
+[36m(TaskRunner pid=59651)[0m                                                  'clip_cov_lb': 1.0,
+[36m(TaskRunner pid=59651)[0m                                                  'clip_cov_ratio': 0.0002,
+[36m(TaskRunner pid=59651)[0m                                                  'clip_cov_ub': 5.0,
+[36m(TaskRunner pid=59651)[0m                                                  'kl_cov_ratio': 0.0002,
+[36m(TaskRunner pid=59651)[0m                                                  'loss_mode': 'vanilla',
+[36m(TaskRunner pid=59651)[0m                                                  'ppo_kl_coef': 0.1},
+[36m(TaskRunner pid=59651)[0m                                  'ppo_epochs': 1,
+[36m(TaskRunner pid=59651)[0m                                  'ppo_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=59651)[0m                                  'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=59651)[0m                                  'ppo_micro_batch_size_per_gpu': 1,
+[36m(TaskRunner pid=59651)[0m                                  'ppo_mini_batch_size': 32,
+[36m(TaskRunner pid=59651)[0m                                  'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=59651)[0m                                               'all_ranks': False,
+[36m(TaskRunner pid=59651)[0m                                               'enable': False,
+[36m(TaskRunner pid=59651)[0m                                               'ranks': [],
+[36m(TaskRunner pid=59651)[0m                                               'save_path': 'outputs/profile',
+[36m(TaskRunner pid=59651)[0m                                               'tool': None,
+[36m(TaskRunner pid=59651)[0m                                               'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                       'analysis': True,
+[36m(TaskRunner pid=59651)[0m                                                                       'contents': [],
+[36m(TaskRunner pid=59651)[0m                                                                       'discrete': False,
+[36m(TaskRunner pid=59651)[0m                                                                       'level': 'level0'},
+[36m(TaskRunner pid=59651)[0m                                                               'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                        'discrete': False},
+[36m(TaskRunner pid=59651)[0m                                                               'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                         'contents': [],
+[36m(TaskRunner pid=59651)[0m                                                                         'discrete': False},
+[36m(TaskRunner pid=59651)[0m                                                               'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                                'stack_depth': 32,
+[36m(TaskRunner pid=59651)[0m                                                                                'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunner pid=59651)[0m                                  'qat': {'activation_observer': 'static_minmax',
+[36m(TaskRunner pid=59651)[0m                                          'enable': False,
+[36m(TaskRunner pid=59651)[0m                                          'group_size': 16,
+[36m(TaskRunner pid=59651)[0m                                          'ignore_patterns': ['lm_head',
+[36m(TaskRunner pid=59651)[0m                                                              'embed_tokens',
+[36m(TaskRunner pid=59651)[0m                                                              're:.*mlp.gate$'],
+[36m(TaskRunner pid=59651)[0m                                          'mode': 'w4a16',
+[36m(TaskRunner pid=59651)[0m                                          'quantization_config_path': None},
+[36m(TaskRunner pid=59651)[0m                                  'rollout_n': 4,
+[36m(TaskRunner pid=59651)[0m                                  'router_replay': {'_target_': 'verl.workers.config.RouterReplayConfig',
+[36m(TaskRunner pid=59651)[0m                                                    'mode': 'disabled',
+[36m(TaskRunner pid=59651)[0m                                                    'record_file': None,
+[36m(TaskRunner pid=59651)[0m                                                    'replay_file': None},
+[36m(TaskRunner pid=59651)[0m                                  'shuffle': False,
+[36m(TaskRunner pid=59651)[0m                                  'strategy': 'fsdp',
+[36m(TaskRunner pid=59651)[0m                                  'sum_pi_squared_checkpointing': False,
+[36m(TaskRunner pid=59651)[0m                                  'tau_neg': 1.05,
+[36m(TaskRunner pid=59651)[0m                                  'tau_pos': 1.0,
+[36m(TaskRunner pid=59651)[0m                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                  'use_dynamic_bsz': False,
+[36m(TaskRunner pid=59651)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunner pid=59651)[0m                                  'use_kl_loss': True,
+[36m(TaskRunner pid=59651)[0m                                  'use_prefix_grouper': False,
+[36m(TaskRunner pid=59651)[0m                                  'use_remove_padding': True,
+[36m(TaskRunner pid=59651)[0m                                  'use_torch_compile': True},
+[36m(TaskRunner pid=59651)[0m                        'hybrid_engine': True,
+[36m(TaskRunner pid=59651)[0m                        'model': {'_target_': 'verl.workers.config.HFModelConfig',
+[36m(TaskRunner pid=59651)[0m                                  'custom_chat_template': None,
+[36m(TaskRunner pid=59651)[0m                                  'enable_activation_offload': False,
+[36m(TaskRunner pid=59651)[0m                                  'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=59651)[0m                                  'exclude_modules': None,
+[36m(TaskRunner pid=59651)[0m                                  'external_lib': None,
+[36m(TaskRunner pid=59651)[0m                                  'fused_kernel_options': {'impl_backend': 'torch'},
+[36m(TaskRunner pid=59651)[0m                                  'hf_config_path': None,
+[36m(TaskRunner pid=59651)[0m                                  'lora': {'a2a_experimental': False,
+[36m(TaskRunner pid=59651)[0m                                           'adapter_path': None,
+[36m(TaskRunner pid=59651)[0m                                           'alpha': 32,
+[36m(TaskRunner pid=59651)[0m                                           'dropout': 0.0,
+[36m(TaskRunner pid=59651)[0m                                           'dropout_position': 'pre',
+[36m(TaskRunner pid=59651)[0m                                           'dtype': None,
+[36m(TaskRunner pid=59651)[0m                                           'exclude_modules': [],
+[36m(TaskRunner pid=59651)[0m                                           'freeze_language_model': True,
+[36m(TaskRunner pid=59651)[0m                                           'freeze_vision_model': True,
+[36m(TaskRunner pid=59651)[0m                                           'freeze_vision_projection': True,
+[36m(TaskRunner pid=59651)[0m                                           'lora_A_init_method': 'xavier',
+[36m(TaskRunner pid=59651)[0m                                           'lora_B_init_method': 'zero',
+[36m(TaskRunner pid=59651)[0m                                           'merge': False,
+[36m(TaskRunner pid=59651)[0m                                           'rank': 0,
+[36m(TaskRunner pid=59651)[0m                                           'target_modules': ['linear_qkv',
+[36m(TaskRunner pid=59651)[0m                                                              'linear_proj',
+[36m(TaskRunner pid=59651)[0m                                                              'linear_fc1',
+[36m(TaskRunner pid=59651)[0m                                                              'linear_fc2'],
+[36m(TaskRunner pid=59651)[0m                                           'type': 'lora'},
+[36m(TaskRunner pid=59651)[0m                                  'lora_adapter_path': 'checkpoints/qwen3_4b_graph_planner_lora',
+[36m(TaskRunner pid=59651)[0m                                  'lora_alpha': 32,
+[36m(TaskRunner pid=59651)[0m                                  'lora_rank': 16,
+[36m(TaskRunner pid=59651)[0m                                  'mtp': {'_target_': 'verl.workers.config.MtpConfig',
+[36m(TaskRunner pid=59651)[0m                                          'detach_encoder': False,
+[36m(TaskRunner pid=59651)[0m                                          'enable': False,
+[36m(TaskRunner pid=59651)[0m                                          'enable_rollout': False,
+[36m(TaskRunner pid=59651)[0m                                          'enable_train': False,
+[36m(TaskRunner pid=59651)[0m                                          'method': 'mtp',
+[36m(TaskRunner pid=59651)[0m                                          'mtp_loss_scaling_factor': 0.1,
+[36m(TaskRunner pid=59651)[0m                                          'num_speculative_tokens': 1,
+[36m(TaskRunner pid=59651)[0m                                          'speculative_algorithm': 'EAGLE',
+[36m(TaskRunner pid=59651)[0m                                          'speculative_eagle_topk': 1,
+[36m(TaskRunner pid=59651)[0m                                          'speculative_num_draft_tokens': 4,
+[36m(TaskRunner pid=59651)[0m                                          'speculative_num_steps': 3},
+[36m(TaskRunner pid=59651)[0m                                  'override_config': {'attn_implementation': 'sdpa'},
+[36m(TaskRunner pid=59651)[0m                                  'path': '/root/autodl-tmp/models/qwen3-4b-instruct',
+[36m(TaskRunner pid=59651)[0m                                  'target_modules': 'all-linear',
+[36m(TaskRunner pid=59651)[0m                                  'tiled_mlp': {'enabled': False,
+[36m(TaskRunner pid=59651)[0m                                                'num_shards': 4},
+[36m(TaskRunner pid=59651)[0m                                  'tokenizer_path': None,
+[36m(TaskRunner pid=59651)[0m                                  'trust_remote_code': True,
+[36m(TaskRunner pid=59651)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunner pid=59651)[0m                                  'use_liger': False,
+[36m(TaskRunner pid=59651)[0m                                  'use_remove_padding': True,
+[36m(TaskRunner pid=59651)[0m                                  'use_shm': False},
+[36m(TaskRunner pid=59651)[0m                        'nccl_timeout': 600,
+[36m(TaskRunner pid=59651)[0m                        'ref': {'_target_': 'verl.workers.config.FSDPActorConfig',
+[36m(TaskRunner pid=59651)[0m                                'entropy_checkpointing': False,
+[36m(TaskRunner pid=59651)[0m                                'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=59651)[0m                                'fsdp_config': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunner pid=59651)[0m                                                'dtype': 'bfloat16',
+[36m(TaskRunner pid=59651)[0m                                                'entropy_checkpointing': False,
+[36m(TaskRunner pid=59651)[0m                                                'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=59651)[0m                                                'forward_only': True,
+[36m(TaskRunner pid=59651)[0m                                                'forward_prefetch': False,
+[36m(TaskRunner pid=59651)[0m                                                'fsdp_size': -1,
+[36m(TaskRunner pid=59651)[0m                                                'full_determinism': False,
+[36m(TaskRunner pid=59651)[0m                                                'model_dtype': 'fp32',
+[36m(TaskRunner pid=59651)[0m                                                'offload_policy': False,
+[36m(TaskRunner pid=59651)[0m                                                'optimizer_offload': False,
+[36m(TaskRunner pid=59651)[0m                                                'param_offload': True,
+[36m(TaskRunner pid=59651)[0m                                                'qat': {'_target_': 'verl.workers.config.QATEngineConfig',
+[36m(TaskRunner pid=59651)[0m                                                        'activation_observer': 'static_minmax',
+[36m(TaskRunner pid=59651)[0m                                                        'enable': False,
+[36m(TaskRunner pid=59651)[0m                                                        'group_size': 16,
+[36m(TaskRunner pid=59651)[0m                                                        'ignore_patterns': ['lm_head',
+[36m(TaskRunner pid=59651)[0m                                                                            'embed_tokens',
+[36m(TaskRunner pid=59651)[0m                                                                            're:.*mlp.gate$'],
+[36m(TaskRunner pid=59651)[0m                                                        'mode': 'w4a16',
+[36m(TaskRunner pid=59651)[0m                                                        'quantization_config_path': None},
+[36m(TaskRunner pid=59651)[0m                                                'reshard_after_forward': True,
+[36m(TaskRunner pid=59651)[0m                                                'seed': 42,
+[36m(TaskRunner pid=59651)[0m                                                'strategy': 'fsdp',
+[36m(TaskRunner pid=59651)[0m                                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                                'use_orig_params': False,
+[36m(TaskRunner pid=59651)[0m                                                'use_torch_compile': True,
+[36m(TaskRunner pid=59651)[0m                                                'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=59651)[0m                                'log_prob_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=59651)[0m                                'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=59651)[0m                                'log_prob_micro_batch_size_per_gpu': 1,
+[36m(TaskRunner pid=59651)[0m                                'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=59651)[0m                                'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=59651)[0m                                             'all_ranks': False,
+[36m(TaskRunner pid=59651)[0m                                             'enable': False,
+[36m(TaskRunner pid=59651)[0m                                             'ranks': [],
+[36m(TaskRunner pid=59651)[0m                                             'save_path': 'outputs/profile',
+[36m(TaskRunner pid=59651)[0m                                             'tool': None,
+[36m(TaskRunner pid=59651)[0m                                             'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                     'analysis': True,
+[36m(TaskRunner pid=59651)[0m                                                                     'contents': [],
+[36m(TaskRunner pid=59651)[0m                                                                     'discrete': False,
+[36m(TaskRunner pid=59651)[0m                                                                     'level': 'level0'},
+[36m(TaskRunner pid=59651)[0m                                                             'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                      'discrete': False},
+[36m(TaskRunner pid=59651)[0m                                                             'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                       'contents': [],
+[36m(TaskRunner pid=59651)[0m                                                                       'discrete': False},
+[36m(TaskRunner pid=59651)[0m                                                             'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                              'stack_depth': 32,
+[36m(TaskRunner pid=59651)[0m                                                                              'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunner pid=59651)[0m                                'rollout_n': 4,
+[36m(TaskRunner pid=59651)[0m                                'router_replay': {'_target_': 'verl.workers.config.RouterReplayConfig',
+[36m(TaskRunner pid=59651)[0m                                                  'mode': 'disabled',
+[36m(TaskRunner pid=59651)[0m                                                  'record_file': None,
+[36m(TaskRunner pid=59651)[0m                                                  'replay_file': None},
+[36m(TaskRunner pid=59651)[0m                                'strategy': 'fsdp',
+[36m(TaskRunner pid=59651)[0m                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                'use_torch_compile': True},
+[36m(TaskRunner pid=59651)[0m                        'rollout': {'_target_': 'verl.workers.config.RolloutConfig',
+[36m(TaskRunner pid=59651)[0m                                    'agent': {'_target_': 'verl.workers.config.AgentLoopConfig',
+[36m(TaskRunner pid=59651)[0m                                              'agent_loop_config_path': None,
+[36m(TaskRunner pid=59651)[0m                                              'custom_async_server': {'_target_': 'verl.workers.config.CustomAsyncServerConfig',
+[36m(TaskRunner pid=59651)[0m                                                                      'name': None,
+[36m(TaskRunner pid=59651)[0m                                                                      'path': None},
+[36m(TaskRunner pid=59651)[0m                                              'default_agent_loop': 'single_turn_agent',
+[36m(TaskRunner pid=59651)[0m                                              'num_workers': 8},
+[36m(TaskRunner pid=59651)[0m                                    'calculate_log_probs': False,
+[36m(TaskRunner pid=59651)[0m                                    'checkpoint_engine': {'_target_': 'verl.workers.config.CheckpointEngineConfig',
+[36m(TaskRunner pid=59651)[0m                                                          'backend': 'naive',
+[36m(TaskRunner pid=59651)[0m                                                          'custom_backend_module': None,
+[36m(TaskRunner pid=59651)[0m                                                          'engine_kwargs': {},
+[36m(TaskRunner pid=59651)[0m                                                          'update_weights_bucket_megabytes': 2048},
+[36m(TaskRunner pid=59651)[0m                                    'cudagraph_capture_sizes': None,
+[36m(TaskRunner pid=59651)[0m                                    'data_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                    'disable_log_stats': True,
+[36m(TaskRunner pid=59651)[0m                                    'do_sample': True,
+[36m(TaskRunner pid=59651)[0m                                    'dtype': 'bfloat16',
+[36m(TaskRunner pid=59651)[0m                                    'enable_chunked_prefill': True,
+[36m(TaskRunner pid=59651)[0m                                    'enable_prefix_caching': True,
+[36m(TaskRunner pid=59651)[0m                                    'enable_rollout_routing_replay': False,
+[36m(TaskRunner pid=59651)[0m                                    'enforce_eager': False,
+[36m(TaskRunner pid=59651)[0m                                    'engine_kwargs': {'sglang': {},
+[36m(TaskRunner pid=59651)[0m                                                      'trtllm': {},
+[36m(TaskRunner pid=59651)[0m                                                      'vllm': {}},
+[36m(TaskRunner pid=59651)[0m                                    'expert_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                    'free_cache_engine': True,
+[36m(TaskRunner pid=59651)[0m                                    'gpu_memory_utilization': 0.72,
+[36m(TaskRunner pid=59651)[0m                                    'ignore_eos': False,
+[36m(TaskRunner pid=59651)[0m                                    'layered_summon': False,
+[36m(TaskRunner pid=59651)[0m                                    'load_format': 'safetensors',
+[36m(TaskRunner pid=59651)[0m                                    'log_prob_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=59651)[0m                                    'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=59651)[0m                                    'log_prob_micro_batch_size_per_gpu': 1,
+[36m(TaskRunner pid=59651)[0m                                    'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=59651)[0m                                    'logprobs_mode': 'processed_logprobs',
+[36m(TaskRunner pid=59651)[0m                                    'max_model_len': 4096,
+[36m(TaskRunner pid=59651)[0m                                    'max_num_batched_tokens': 8192,
+[36m(TaskRunner pid=59651)[0m                                    'max_num_seqs': 64,
+[36m(TaskRunner pid=59651)[0m                                    'mode': 'async',
+[36m(TaskRunner pid=59651)[0m                                    'mtp': {'_target_': 'verl.workers.config.MtpConfig',
+[36m(TaskRunner pid=59651)[0m                                            'detach_encoder': False,
+[36m(TaskRunner pid=59651)[0m                                            'enable': False,
+[36m(TaskRunner pid=59651)[0m                                            'enable_rollout': False,
+[36m(TaskRunner pid=59651)[0m                                            'enable_train': False,
+[36m(TaskRunner pid=59651)[0m                                            'method': 'mtp',
+[36m(TaskRunner pid=59651)[0m                                            'mtp_loss_scaling_factor': 0.1,
+[36m(TaskRunner pid=59651)[0m                                            'num_speculative_tokens': 1,
+[36m(TaskRunner pid=59651)[0m                                            'speculative_algorithm': 'EAGLE',
+[36m(TaskRunner pid=59651)[0m                                            'speculative_eagle_topk': 1,
+[36m(TaskRunner pid=59651)[0m                                            'speculative_num_draft_tokens': 4,
+[36m(TaskRunner pid=59651)[0m                                            'speculative_num_steps': 3},
+[36m(TaskRunner pid=59651)[0m                                    'multi_stage_wake_up': False,
+[36m(TaskRunner pid=59651)[0m                                    'multi_turn': {'_target_': 'verl.workers.config.MultiTurnConfig',
+[36m(TaskRunner pid=59651)[0m                                                   'enable': False,
+[36m(TaskRunner pid=59651)[0m                                                   'format': 'hermes',
+[36m(TaskRunner pid=59651)[0m                                                   'interaction_config_path': None,
+[36m(TaskRunner pid=59651)[0m                                                   'max_assistant_turns': None,
+[36m(TaskRunner pid=59651)[0m                                                   'max_parallel_calls': 1,
+[36m(TaskRunner pid=59651)[0m                                                   'max_tool_response_length': 256,
+[36m(TaskRunner pid=59651)[0m                                                   'max_user_turns': None,
+[36m(TaskRunner pid=59651)[0m                                                   'num_repeat_rollouts': None,
+[36m(TaskRunner pid=59651)[0m                                                   'tokenization_sanity_check_mode': 'strict',
+[36m(TaskRunner pid=59651)[0m                                                   'tool_config_path': None,
+[36m(TaskRunner pid=59651)[0m                                                   'tool_response_truncate_side': 'middle',
+[36m(TaskRunner pid=59651)[0m                                                   'use_inference_chat_template': False},
+[36m(TaskRunner pid=59651)[0m                                    'n': 4,
+[36m(TaskRunner pid=59651)[0m                                    'n_gpus_per_node': 2,
+[36m(TaskRunner pid=59651)[0m                                    'name': 'vllm',
+[36m(TaskRunner pid=59651)[0m                                    'nnodes': 0,
+[36m(TaskRunner pid=59651)[0m                                    'over_sample_rate': 0,
+[36m(TaskRunner pid=59651)[0m                                    'pipeline_model_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                    'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=59651)[0m                                                 'all_ranks': False,
+[36m(TaskRunner pid=59651)[0m                                                 'enable': False,
+[36m(TaskRunner pid=59651)[0m                                                 'ranks': [],
+[36m(TaskRunner pid=59651)[0m                                                 'save_path': 'outputs/profile',
+[36m(TaskRunner pid=59651)[0m                                                 'tool': None,
+[36m(TaskRunner pid=59651)[0m                                                 'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                         'analysis': True,
+[36m(TaskRunner pid=59651)[0m                                                                         'contents': [],
+[36m(TaskRunner pid=59651)[0m                                                                         'discrete': False,
+[36m(TaskRunner pid=59651)[0m                                                                         'level': 'level0'},
+[36m(TaskRunner pid=59651)[0m                                                                 'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                           'contents': [],
+[36m(TaskRunner pid=59651)[0m                                                                           'discrete': False}}},
+[36m(TaskRunner pid=59651)[0m                                    'prometheus': {'_target_': 'verl.workers.config.PrometheusConfig',
+[36m(TaskRunner pid=59651)[0m                                                   'enable': False,
+[36m(TaskRunner pid=59651)[0m                                                   'file': '/tmp/ray/session_latest/metrics/prometheus/prometheus.yml',
+[36m(TaskRunner pid=59651)[0m                                                   'port': 9090,
+[36m(TaskRunner pid=59651)[0m                                                   'served_model_name': '/root/autodl-tmp/models/qwen3-4b-instruct'},
+[36m(TaskRunner pid=59651)[0m                                    'prompt_length': 2048,
+[36m(TaskRunner pid=59651)[0m                                    'qat': {'_target_': 'verl.workers.config.QATEngineConfig',
+[36m(TaskRunner pid=59651)[0m                                            'activation_observer': 'static_minmax',
+[36m(TaskRunner pid=59651)[0m                                            'enable': False,
+[36m(TaskRunner pid=59651)[0m                                            'group_size': 16,
+[36m(TaskRunner pid=59651)[0m                                            'ignore_patterns': ['lm_head',
+[36m(TaskRunner pid=59651)[0m                                                                'embed_tokens',
+[36m(TaskRunner pid=59651)[0m                                                                're:.*mlp.gate$'],
+[36m(TaskRunner pid=59651)[0m                                            'mode': 'w4a16',
+[36m(TaskRunner pid=59651)[0m                                            'quantization_config_path': None},
+[36m(TaskRunner pid=59651)[0m                                    'quantization': None,
+[36m(TaskRunner pid=59651)[0m                                    'quantization_config_file': None,
+[36m(TaskRunner pid=59651)[0m                                    'response_length': 1024,
+[36m(TaskRunner pid=59651)[0m                                    'scheduling_policy': 'fcfs',
+[36m(TaskRunner pid=59651)[0m                                    'skip': {'_target_': 'verl.workers.config.SkipConfig',
+[36m(TaskRunner pid=59651)[0m                                             'action': 'cache',
+[36m(TaskRunner pid=59651)[0m                                             'dump_dir': '~/.verl/rollout_dump',
+[36m(TaskRunner pid=59651)[0m                                             'enable': False,
+[36m(TaskRunner pid=59651)[0m                                             'max_dump_step': 1},
+[36m(TaskRunner pid=59651)[0m                                    'skip_tokenizer_init': True,
+[36m(TaskRunner pid=59651)[0m                                    'temperature': 0.8,
+[36m(TaskRunner pid=59651)[0m                                    'tensor_model_parallel_size': 2,
+[36m(TaskRunner pid=59651)[0m                                    'top_k': -1,
+[36m(TaskRunner pid=59651)[0m                                    'top_p': 0.95,
+[36m(TaskRunner pid=59651)[0m                                    'trace': {'_target_': 'verl.workers.config.TraceConfig',
+[36m(TaskRunner pid=59651)[0m                                              'backend': None,
+[36m(TaskRunner pid=59651)[0m                                              'experiment_name': 'round_1',
+[36m(TaskRunner pid=59651)[0m                                              'max_samples_per_step_per_worker': None,
+[36m(TaskRunner pid=59651)[0m                                              'project_name': 'planner_grpo_auto',
+[36m(TaskRunner pid=59651)[0m                                              'token2text': False},
+[36m(TaskRunner pid=59651)[0m                                    'val_kwargs': {'_target_': 'verl.workers.config.SamplingConfig',
+[36m(TaskRunner pid=59651)[0m                                                   'do_sample': False,
+[36m(TaskRunner pid=59651)[0m                                                   'n': 1,
+[36m(TaskRunner pid=59651)[0m                                                   'temperature': 0,
+[36m(TaskRunner pid=59651)[0m                                                   'top_k': -1,
+[36m(TaskRunner pid=59651)[0m                                                   'top_p': 1.0}}},
+[36m(TaskRunner pid=59651)[0m  'algorithm': {'_target_': 'verl.trainer.config.AlgoConfig',
+[36m(TaskRunner pid=59651)[0m                'adv_estimator': 'grpo',
+[36m(TaskRunner pid=59651)[0m                'gamma': 1.0,
+[36m(TaskRunner pid=59651)[0m                'kl_ctrl': {'_target_': 'verl.trainer.config.KLControlConfig',
+[36m(TaskRunner pid=59651)[0m                            'horizon': 10000,
+[36m(TaskRunner pid=59651)[0m                            'kl_coef': 0.001,
+[36m(TaskRunner pid=59651)[0m                            'target_kl': 0.1,
+[36m(TaskRunner pid=59651)[0m                            'type': 'fixed'},
+[36m(TaskRunner pid=59651)[0m                'kl_penalty': 'kl',
+[36m(TaskRunner pid=59651)[0m                'lam': 1.0,
+[36m(TaskRunner pid=59651)[0m                'norm_adv_by_std_in_grpo': True,
+[36m(TaskRunner pid=59651)[0m                'pf_ppo': {'reweight_method': 'pow', 'weight_pow': 2.0},
+[36m(TaskRunner pid=59651)[0m                'rollout_correction': {'bypass_mode': False,
+[36m(TaskRunner pid=59651)[0m                                       'loss_type': 'ppo_clip',
+[36m(TaskRunner pid=59651)[0m                                       'rollout_is': None,
+[36m(TaskRunner pid=59651)[0m                                       'rollout_is_batch_normalize': False,
+[36m(TaskRunner pid=59651)[0m                                       'rollout_is_threshold': 2.0,
+[36m(TaskRunner pid=59651)[0m                                       'rollout_rs': None,
+[36m(TaskRunner pid=59651)[0m                                       'rollout_rs_threshold': None},
+[36m(TaskRunner pid=59651)[0m                'use_kl_in_reward': False,
+[36m(TaskRunner pid=59651)[0m                'use_pf_ppo': False},
+[36m(TaskRunner pid=59651)[0m  'critic': {'_target_': 'verl.workers.config.FSDPCriticConfig',
+[36m(TaskRunner pid=59651)[0m             'checkpoint': {'_target_': 'verl.trainer.config.CheckpointConfig',
+[36m(TaskRunner pid=59651)[0m                            'async_save': False,
+[36m(TaskRunner pid=59651)[0m                            'load_contents': ['model', 'optimizer', 'extra'],
+[36m(TaskRunner pid=59651)[0m                            'mbridge_config': {},
+[36m(TaskRunner pid=59651)[0m                            'save_contents': ['model', 'optimizer', 'extra']},
+[36m(TaskRunner pid=59651)[0m             'cliprange_value': 0.5,
+[36m(TaskRunner pid=59651)[0m             'data_loader_seed': 42,
+[36m(TaskRunner pid=59651)[0m             'enable': None,
+[36m(TaskRunner pid=59651)[0m             'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=59651)[0m             'forward_micro_batch_size': None,
+[36m(TaskRunner pid=59651)[0m             'forward_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=59651)[0m             'fsdp': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunner pid=59651)[0m                      'dtype': 'bfloat16',
+[36m(TaskRunner pid=59651)[0m                      'entropy_checkpointing': False,
+[36m(TaskRunner pid=59651)[0m                      'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=59651)[0m                      'forward_only': False,
+[36m(TaskRunner pid=59651)[0m                      'forward_prefetch': False,
+[36m(TaskRunner pid=59651)[0m                      'fsdp_size': -1,
+[36m(TaskRunner pid=59651)[0m                      'full_determinism': False,
+[36m(TaskRunner pid=59651)[0m                      'model_dtype': 'fp32',
+[36m(TaskRunner pid=59651)[0m                      'offload_policy': False,
+[36m(TaskRunner pid=59651)[0m                      'optimizer_offload': False,
+[36m(TaskRunner pid=59651)[0m                      'param_offload': False,
+[36m(TaskRunner pid=59651)[0m                      'qat': {'_target_': 'verl.workers.config.QATEngineConfig',
+[36m(TaskRunner pid=59651)[0m                              'activation_observer': 'static_minmax',
+[36m(TaskRunner pid=59651)[0m                              'enable': False,
+[36m(TaskRunner pid=59651)[0m                              'group_size': 16,
+[36m(TaskRunner pid=59651)[0m                              'ignore_patterns': ['lm_head',
+[36m(TaskRunner pid=59651)[0m                                                  'embed_tokens',
+[36m(TaskRunner pid=59651)[0m                                                  're:.*mlp.gate$'],
+[36m(TaskRunner pid=59651)[0m                              'mode': 'w4a16',
+[36m(TaskRunner pid=59651)[0m                              'quantization_config_path': None},
+[36m(TaskRunner pid=59651)[0m                      'reshard_after_forward': True,
+[36m(TaskRunner pid=59651)[0m                      'seed': 42,
+[36m(TaskRunner pid=59651)[0m                      'strategy': 'fsdp',
+[36m(TaskRunner pid=59651)[0m                      'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                      'use_orig_params': False,
+[36m(TaskRunner pid=59651)[0m                      'use_torch_compile': True,
+[36m(TaskRunner pid=59651)[0m                      'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=59651)[0m             'grad_clip': 1.0,
+[36m(TaskRunner pid=59651)[0m             'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=59651)[0m             'model': {'_target_': 'verl.workers.config.HFModelConfig',
+[36m(TaskRunner pid=59651)[0m                       'custom_chat_template': None,
+[36m(TaskRunner pid=59651)[0m                       'enable_activation_offload': False,
+[36m(TaskRunner pid=59651)[0m                       'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=59651)[0m                       'exclude_modules': None,
+[36m(TaskRunner pid=59651)[0m                       'external_lib': None,
+[36m(TaskRunner pid=59651)[0m                       'fused_kernel_options': {'impl_backend': 'torch'},
+[36m(TaskRunner pid=59651)[0m                       'hf_config_path': None,
+[36m(TaskRunner pid=59651)[0m                       'lora': {'a2a_experimental': False,
+[36m(TaskRunner pid=59651)[0m                                'adapter_path': None,
+[36m(TaskRunner pid=59651)[0m                                'alpha': 32,
+[36m(TaskRunner pid=59651)[0m                                'dropout': 0.0,
+[36m(TaskRunner pid=59651)[0m                                'dropout_position': 'pre',
+[36m(TaskRunner pid=59651)[0m                                'dtype': None,
+[36m(TaskRunner pid=59651)[0m                                'exclude_modules': [],
+[36m(TaskRunner pid=59651)[0m                                'freeze_language_model': True,
+[36m(TaskRunner pid=59651)[0m                                'freeze_vision_model': True,
+[36m(TaskRunner pid=59651)[0m                                'freeze_vision_projection': True,
+[36m(TaskRunner pid=59651)[0m                                'lora_A_init_method': 'xavier',
+[36m(TaskRunner pid=59651)[0m                                'lora_B_init_method': 'zero',
+[36m(TaskRunner pid=59651)[0m                                'merge': False,
+[36m(TaskRunner pid=59651)[0m                                'rank': 0,
+[36m(TaskRunner pid=59651)[0m                                'target_modules': ['linear_qkv',
+[36m(TaskRunner pid=59651)[0m                                                   'linear_proj',
+[36m(TaskRunner pid=59651)[0m                                                   'linear_fc1',
+[36m(TaskRunner pid=59651)[0m                                                   'linear_fc2'],
+[36m(TaskRunner pid=59651)[0m                                'type': 'lora'},
+[36m(TaskRunner pid=59651)[0m                       'lora_adapter_path': None,
+[36m(TaskRunner pid=59651)[0m                       'lora_alpha': 16,
+[36m(TaskRunner pid=59651)[0m                       'lora_rank': 0,
+[36m(TaskRunner pid=59651)[0m                       'mtp': {'_target_': 'verl.workers.config.MtpConfig',
+[36m(TaskRunner pid=59651)[0m                               'detach_encoder': False,
+[36m(TaskRunner pid=59651)[0m                               'enable': False,
+[36m(TaskRunner pid=59651)[0m                               'enable_rollout': False,
+[36m(TaskRunner pid=59651)[0m                               'enable_train': False,
+[36m(TaskRunner pid=59651)[0m                               'method': 'mtp',
+[36m(TaskRunner pid=59651)[0m                               'mtp_loss_scaling_factor': 0.1,
+[36m(TaskRunner pid=59651)[0m                               'num_speculative_tokens': 1,
+[36m(TaskRunner pid=59651)[0m                               'speculative_algorithm': 'EAGLE',
+[36m(TaskRunner pid=59651)[0m                               'speculative_eagle_topk': 1,
+[36m(TaskRunner pid=59651)[0m                               'speculative_num_draft_tokens': 4,
+[36m(TaskRunner pid=59651)[0m                               'speculative_num_steps': 3},
+[36m(TaskRunner pid=59651)[0m                       'override_config': {},
+[36m(TaskRunner pid=59651)[0m                       'path': '~/models/deepseek-llm-7b-chat',
+[36m(TaskRunner pid=59651)[0m                       'target_modules': 'all-linear',
+[36m(TaskRunner pid=59651)[0m                       'tiled_mlp': {'enabled': False, 'num_shards': 4},
+[36m(TaskRunner pid=59651)[0m                       'tokenizer_path': None,
+[36m(TaskRunner pid=59651)[0m                       'trust_remote_code': False,
+[36m(TaskRunner pid=59651)[0m                       'use_fused_kernels': False,
+[36m(TaskRunner pid=59651)[0m                       'use_liger': False,
+[36m(TaskRunner pid=59651)[0m                       'use_remove_padding': True,
+[36m(TaskRunner pid=59651)[0m                       'use_shm': False},
+[36m(TaskRunner pid=59651)[0m             'optim': {'_target_': 'verl.workers.config.FSDPOptimizerConfig',
+[36m(TaskRunner pid=59651)[0m                       'betas': [0.9, 0.999],
+[36m(TaskRunner pid=59651)[0m                       'clip_grad': 1.0,
+[36m(TaskRunner pid=59651)[0m                       'lr': 1e-05,
+[36m(TaskRunner pid=59651)[0m                       'lr_scheduler_type': 'constant',
+[36m(TaskRunner pid=59651)[0m                       'lr_warmup_steps': -1,
+[36m(TaskRunner pid=59651)[0m                       'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=59651)[0m                       'min_lr_ratio': 0.0,
+[36m(TaskRunner pid=59651)[0m                       'num_cycles': 0.5,
+[36m(TaskRunner pid=59651)[0m                       'optimizer': 'AdamW',
+[36m(TaskRunner pid=59651)[0m                       'optimizer_impl': 'torch.optim',
+[36m(TaskRunner pid=59651)[0m                       'override_optimizer_config': None,
+[36m(TaskRunner pid=59651)[0m                       'total_training_steps': -1,
+[36m(TaskRunner pid=59651)[0m                       'warmup_style': None,
+[36m(TaskRunner pid=59651)[0m                       'weight_decay': 0.01,
+[36m(TaskRunner pid=59651)[0m                       'zero_indexed_step': True},
+[36m(TaskRunner pid=59651)[0m             'ppo_epochs': 1,
+[36m(TaskRunner pid=59651)[0m             'ppo_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=59651)[0m             'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=59651)[0m             'ppo_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=59651)[0m             'ppo_mini_batch_size': 32,
+[36m(TaskRunner pid=59651)[0m             'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=59651)[0m                          'all_ranks': False,
+[36m(TaskRunner pid=59651)[0m                          'enable': False,
+[36m(TaskRunner pid=59651)[0m                          'ranks': [],
+[36m(TaskRunner pid=59651)[0m                          'save_path': 'outputs/profile',
+[36m(TaskRunner pid=59651)[0m                          'tool': None,
+[36m(TaskRunner pid=59651)[0m                          'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                  'analysis': True,
+[36m(TaskRunner pid=59651)[0m                                                  'contents': [],
+[36m(TaskRunner pid=59651)[0m                                                  'discrete': False,
+[36m(TaskRunner pid=59651)[0m                                                  'level': 'level0'},
+[36m(TaskRunner pid=59651)[0m                                          'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                   'discrete': False},
+[36m(TaskRunner pid=59651)[0m                                          'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                    'contents': [],
+[36m(TaskRunner pid=59651)[0m                                                    'discrete': False},
+[36m(TaskRunner pid=59651)[0m                                          'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                           'stack_depth': 32,
+[36m(TaskRunner pid=59651)[0m                                                           'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunner pid=59651)[0m             'rollout_n': 4,
+[36m(TaskRunner pid=59651)[0m             'shuffle': False,
+[36m(TaskRunner pid=59651)[0m             'strategy': 'fsdp',
+[36m(TaskRunner pid=59651)[0m             'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m             'use_dynamic_bsz': False},
+[36m(TaskRunner pid=59651)[0m  'data': {'apply_chat_template_kwargs': {},
+[36m(TaskRunner pid=59651)[0m           'custom_cls': {'name': None, 'path': None},
+[36m(TaskRunner pid=59651)[0m           'datagen': {'name': None, 'path': None},
+[36m(TaskRunner pid=59651)[0m           'dataloader_num_workers': 8,
+[36m(TaskRunner pid=59651)[0m           'filter_overlong_prompts': False,
+[36m(TaskRunner pid=59651)[0m           'filter_overlong_prompts_workers': 1,
+[36m(TaskRunner pid=59651)[0m           'image_key': 'images',
+[36m(TaskRunner pid=59651)[0m           'image_patch_size': 14,
+[36m(TaskRunner pid=59651)[0m           'max_prompt_length': 2048,
+[36m(TaskRunner pid=59651)[0m           'max_response_length': 1024,
+[36m(TaskRunner pid=59651)[0m           'prompt_key': 'prompt',
+[36m(TaskRunner pid=59651)[0m           'return_full_prompt': False,
+[36m(TaskRunner pid=59651)[0m           'return_multi_modal_inputs': True,
+[36m(TaskRunner pid=59651)[0m           'return_raw_chat': True,
+[36m(TaskRunner pid=59651)[0m           'return_raw_input_ids': False,
+[36m(TaskRunner pid=59651)[0m           'reward_fn_key': 'data_source',
+[36m(TaskRunner pid=59651)[0m           'sampler': {'class_name': None, 'class_path': None},
+[36m(TaskRunner pid=59651)[0m           'seed': None,
+[36m(TaskRunner pid=59651)[0m           'shuffle': True,
+[36m(TaskRunner pid=59651)[0m           'tokenizer': None,
+[36m(TaskRunner pid=59651)[0m           'tool_config_path': None,
+[36m(TaskRunner pid=59651)[0m           'train_batch_size': 32,
+[36m(TaskRunner pid=59651)[0m           'train_files': 'outputs/round_1/runtime/planner_rl_subset.parquet',
+[36m(TaskRunner pid=59651)[0m           'train_max_samples': -1,
+[36m(TaskRunner pid=59651)[0m           'truncation': 'right',
+[36m(TaskRunner pid=59651)[0m           'trust_remote_code': True,
+[36m(TaskRunner pid=59651)[0m           'use_shm': False,
+[36m(TaskRunner pid=59651)[0m           'val_batch_size': None,
+[36m(TaskRunner pid=59651)[0m           'val_files': 'outputs/round_1/runtime/planner_rl_subset.parquet',
+[36m(TaskRunner pid=59651)[0m           'val_max_samples': -1,
+[36m(TaskRunner pid=59651)[0m           'validation_shuffle': False,
+[36m(TaskRunner pid=59651)[0m           'video_key': 'videos'},
+[36m(TaskRunner pid=59651)[0m  'distillation': {'_target_': 'verl.workers.config.DistillationConfig',
+[36m(TaskRunner pid=59651)[0m                   'distillation_loss': {'_target_': 'verl.workers.config.DistillationLossConfig',
+[36m(TaskRunner pid=59651)[0m                                         'clip_ratio': 0.2,
+[36m(TaskRunner pid=59651)[0m                                         'clip_ratio_high': 0.2,
+[36m(TaskRunner pid=59651)[0m                                         'clip_ratio_low': 0.2,
+[36m(TaskRunner pid=59651)[0m                                         'distillation_loss_coef': 1.0,
+[36m(TaskRunner pid=59651)[0m                                         'log_prob_min_clamp': None,
+[36m(TaskRunner pid=59651)[0m                                         'loss_max_clamp': None,
+[36m(TaskRunner pid=59651)[0m                                         'loss_mode': 'k3',
+[36m(TaskRunner pid=59651)[0m                                         'policy_loss_mode': 'vanilla',
+[36m(TaskRunner pid=59651)[0m                                         'topk': 32,
+[36m(TaskRunner pid=59651)[0m                                         'use_policy_gradient': False,
+[36m(TaskRunner pid=59651)[0m                                         'use_task_rewards': True},
+[36m(TaskRunner pid=59651)[0m                   'enabled': False,
+[36m(TaskRunner pid=59651)[0m                   'num_workers': 8,
+[36m(TaskRunner pid=59651)[0m                   'teacher_model': {'_target_': 'verl.workers.config.DistillationTeacherModelConfig',
+[36m(TaskRunner pid=59651)[0m                                     'enable_resource_pool': False,
+[36m(TaskRunner pid=59651)[0m                                     'inference': {'_target_': 'verl.workers.config.RolloutConfig',
+[36m(TaskRunner pid=59651)[0m                                                   'cudagraph_capture_sizes': None,
+[36m(TaskRunner pid=59651)[0m                                                   'data_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                                   'disable_log_stats': True,
+[36m(TaskRunner pid=59651)[0m                                                   'dtype': 'bfloat16',
+[36m(TaskRunner pid=59651)[0m                                                   'enable_chunked_prefill': True,
+[36m(TaskRunner pid=59651)[0m                                                   'enable_prefix_caching': True,
+[36m(TaskRunner pid=59651)[0m                                                   'enforce_eager': True,
+[36m(TaskRunner pid=59651)[0m                                                   'engine_kwargs': {},
+[36m(TaskRunner pid=59651)[0m                                                   'expert_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                                   'free_cache_engine': True,
+[36m(TaskRunner pid=59651)[0m                                                   'gpu_memory_utilization': 0.5,
+[36m(TaskRunner pid=59651)[0m                                                   'limit_images': None,
+[36m(TaskRunner pid=59651)[0m                                                   'load_format': 'auto',
+[36m(TaskRunner pid=59651)[0m                                                   'max_model_len': None,
+[36m(TaskRunner pid=59651)[0m                                                   'max_num_batched_tokens': 8192,
+[36m(TaskRunner pid=59651)[0m                                                   'max_num_seqs': 1024,
+[36m(TaskRunner pid=59651)[0m                                                   'name': 'vllm',
+[36m(TaskRunner pid=59651)[0m                                                   'prompt_length': 2048,
+[36m(TaskRunner pid=59651)[0m                                                   'response_length': 1024,
+[36m(TaskRunner pid=59651)[0m                                                   'skip_tokenizer_init': False,
+[36m(TaskRunner pid=59651)[0m                                                   'temperature': 0.8,
+[36m(TaskRunner pid=59651)[0m                                                   'tensor_model_parallel_size': 2},
+[36m(TaskRunner pid=59651)[0m                                     'model_path': None,
+[36m(TaskRunner pid=59651)[0m                                     'n_gpus_per_node': 8,
+[36m(TaskRunner pid=59651)[0m                                     'nnodes': 0}},
+[36m(TaskRunner pid=59651)[0m  'global_profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=59651)[0m                      'global_tool_config': {'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                      'controller_nsight_options': {'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=59651)[0m                                                                                    'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=59651)[0m                                                                                    'trace': 'cuda,nvtx,cublas,ucx'},
+[36m(TaskRunner pid=59651)[0m                                                      'discrete': False,
+[36m(TaskRunner pid=59651)[0m                                                      'worker_nsight_options': {'capture-range': 'cudaProfilerApi',
+[36m(TaskRunner pid=59651)[0m                                                                                'capture-range-end': None,
+[36m(TaskRunner pid=59651)[0m                                                                                'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=59651)[0m                                                                                'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=59651)[0m                                                                                'kill': 'none',
+[36m(TaskRunner pid=59651)[0m                                                                                'trace': 'cuda,nvtx,cublas,ucx'}},
+[36m(TaskRunner pid=59651)[0m                                             'precision_debugger': {'_target_': 'verl.utils.profiler.config.PrecisionDebuggerToolConfig',
+[36m(TaskRunner pid=59651)[0m                                                                    'config_path': None,
+[36m(TaskRunner pid=59651)[0m                                                                    'data_dir': 'outputs/precision_debug',
+[36m(TaskRunner pid=59651)[0m                                                                    'enable': False,
+[36m(TaskRunner pid=59651)[0m                                                                    'stages': None,
+[36m(TaskRunner pid=59651)[0m                                                                    'steps': None,
+[36m(TaskRunner pid=59651)[0m                                                                    'strict': False},
+[36m(TaskRunner pid=59651)[0m                                             'torch_memory': {'context': 'all',
+[36m(TaskRunner pid=59651)[0m                                                              'kw_args': {},
+[36m(TaskRunner pid=59651)[0m                                                              'stack_depth': 32,
+[36m(TaskRunner pid=59651)[0m                                                              'stacks': 'all',
+[36m(TaskRunner pid=59651)[0m                                                              'trace_alloc_max_entries': 100000}},
+[36m(TaskRunner pid=59651)[0m                      'profile_continuous_steps': False,
+[36m(TaskRunner pid=59651)[0m                      'save_path': 'outputs/profile',
+[36m(TaskRunner pid=59651)[0m                      'steps': None,
+[36m(TaskRunner pid=59651)[0m                      'tool': None},
+[36m(TaskRunner pid=59651)[0m  'model_engine': 'dp',
+[36m(TaskRunner pid=59651)[0m  'ray_kwargs': {'ray_init': {'num_cpus': None}, 'timeline_json_file': None},
+[36m(TaskRunner pid=59651)[0m  'reward': {'custom_reward_function': {'name': 'compute_score',
+[36m(TaskRunner pid=59651)[0m                                        'path': '/root/autodl-tmp/PR_SFT_F/project/reward/planner_reward.py'},
+[36m(TaskRunner pid=59651)[0m             'num_workers': 8,
+[36m(TaskRunner pid=59651)[0m             'reward_manager': {'_target_': 'verl.workers.config.reward_model.RewardManagerConfig',
+[36m(TaskRunner pid=59651)[0m                                'module': {'_target_': 'verl.trainer.config.config.ModuleConfig',
+[36m(TaskRunner pid=59651)[0m                                           'name': 'custom_reward_manager',
+[36m(TaskRunner pid=59651)[0m                                           'path': None},
+[36m(TaskRunner pid=59651)[0m                                'name': 'naive',
+[36m(TaskRunner pid=59651)[0m                                'source': 'register'},
+[36m(TaskRunner pid=59651)[0m             'reward_model': {'enable': False,
+[36m(TaskRunner pid=59651)[0m                              'enable_resource_pool': False,
+[36m(TaskRunner pid=59651)[0m                              'model_path': None,
+[36m(TaskRunner pid=59651)[0m                              'n_gpus_per_node': 8,
+[36m(TaskRunner pid=59651)[0m                              'nnodes': 0,
+[36m(TaskRunner pid=59651)[0m                              'rollout': {'_target_': 'verl.workers.config.RolloutConfig',
+[36m(TaskRunner pid=59651)[0m                                          'cudagraph_capture_sizes': None,
+[36m(TaskRunner pid=59651)[0m                                          'data_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                          'disable_log_stats': True,
+[36m(TaskRunner pid=59651)[0m                                          'dtype': 'bfloat16',
+[36m(TaskRunner pid=59651)[0m                                          'enable_chunked_prefill': True,
+[36m(TaskRunner pid=59651)[0m                                          'enable_prefix_caching': True,
+[36m(TaskRunner pid=59651)[0m                                          'enforce_eager': True,
+[36m(TaskRunner pid=59651)[0m                                          'engine_kwargs': {},
+[36m(TaskRunner pid=59651)[0m                                          'expert_parallel_size': 1,
+[36m(TaskRunner pid=59651)[0m                                          'free_cache_engine': True,
+[36m(TaskRunner pid=59651)[0m                                          'gpu_memory_utilization': 0.5,
+[36m(TaskRunner pid=59651)[0m                                          'limit_images': None,
+[36m(TaskRunner pid=59651)[0m                                          'load_format': 'auto',
+[36m(TaskRunner pid=59651)[0m                                          'max_model_len': None,
+[36m(TaskRunner pid=59651)[0m                                          'max_num_batched_tokens': 8192,
+[36m(TaskRunner pid=59651)[0m                                          'max_num_seqs': 1024,
+[36m(TaskRunner pid=59651)[0m                                          'name': '???',
+[36m(TaskRunner pid=59651)[0m                                          'prompt_length': 2048,
+[36m(TaskRunner pid=59651)[0m                                          'response_length': 2048,
+[36m(TaskRunner pid=59651)[0m                                          'skip_tokenizer_init': False,
+[36m(TaskRunner pid=59651)[0m                                          'tensor_model_parallel_size': 2}},
+[36m(TaskRunner pid=59651)[0m             'sandbox_fusion': {'max_concurrent': 64,
+[36m(TaskRunner pid=59651)[0m                                'memory_limit_mb': 1024,
+[36m(TaskRunner pid=59651)[0m                                'url': None}},
+[36m(TaskRunner pid=59651)[0m  'trainer': {'balance_batch': True,
+[36m(TaskRunner pid=59651)[0m              'critic_warmup': 0,
+[36m(TaskRunner pid=59651)[0m              'default_hdfs_dir': None,
+[36m(TaskRunner pid=59651)[0m              'default_local_dir': 'outputs/round_1/runtime/planner_checkpoint/run',
+[36m(TaskRunner pid=59651)[0m              'del_local_ckpt_after_load': False,
+[36m(TaskRunner pid=59651)[0m              'device': 'cuda',
+[36m(TaskRunner pid=59651)[0m              'esi_redundant_time': 0,
+[36m(TaskRunner pid=59651)[0m              'experiment_name': 'round_1',
+[36m(TaskRunner pid=59651)[0m              'log_val_generations': 0,
+[36m(TaskRunner pid=59651)[0m              'logger': ['console'],
+[36m(TaskRunner pid=59651)[0m              'max_actor_ckpt_to_keep': None,
+[36m(TaskRunner pid=59651)[0m              'max_critic_ckpt_to_keep': None,
+[36m(TaskRunner pid=59651)[0m              'n_gpus_per_node': 2,
+[36m(TaskRunner pid=59651)[0m              'nnodes': 1,
+[36m(TaskRunner pid=59651)[0m              'project_name': 'planner_grpo_auto',
+[36m(TaskRunner pid=59651)[0m              'ray_wait_register_center_timeout': 300,
+[36m(TaskRunner pid=59651)[0m              'resume_from_path': None,
+[36m(TaskRunner pid=59651)[0m              'resume_mode': 'auto',
+[36m(TaskRunner pid=59651)[0m              'rollout_data_dir': None,
+[36m(TaskRunner pid=59651)[0m              'save_freq': 5,
+[36m(TaskRunner pid=59651)[0m              'test_freq': -1,
+[36m(TaskRunner pid=59651)[0m              'total_epochs': 1,
+[36m(TaskRunner pid=59651)[0m              'total_training_steps': None,
+[36m(TaskRunner pid=59651)[0m              'use_legacy_worker_impl': 'disable',
+[36m(TaskRunner pid=59651)[0m              'val_before_train': False,
+[36m(TaskRunner pid=59651)[0m              'val_only': False,
+[36m(TaskRunner pid=59651)[0m              'validation_data_dir': None},
+[36m(TaskRunner pid=59651)[0m  'transfer_queue': {'backend': {'SimpleStorage': {'num_data_storage_units': 8,
+[36m(TaskRunner pid=59651)[0m                                                   'total_storage_size': 100000},
+[36m(TaskRunner pid=59651)[0m                                 'storage_backend': 'SimpleStorage'},
+[36m(TaskRunner pid=59651)[0m                     'enable': False}}
+[36m(pid=59651)[0m /root/autodl-tmp/verl_src/verl/workers/engine/mindspeed/transformer_impl.py:24: UserWarning: NPU not support router replay for now.
+[36m(pid=59651)[0m   from verl.utils.megatron.router_replay_patch import RouterReplay
+[36m(TaskRunner pid=59651)[0m Using new worker implementation
+[36m(TaskRunner pid=59651)[0m /root/autodl-tmp/verl_src/verl/trainer/main_ppo.py:335: UserWarning: Disabled critic as algorithm.adv_estimator != gae. If it is not intended, please set critic.enable=True
+[36m(TaskRunner pid=59651)[0m   use_critic=need_critic(config),
+[36m(TaskRunner pid=59651)[0m [validate_config] All configuration checks passed successfully!
+[36m(TaskRunner pid=59651)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=59651)[0m Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 32 examples [00:00, 5363.35 examples/s]
+[36m(TaskRunner pid=59651)[0m dataset len: 32
+[36m(TaskRunner pid=59651)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=59651)[0m dataset len: 32
+[36m(TaskRunner pid=59651)[0m Size of train dataloader: 1, Size of val dataloader: 1
+[36m(TaskRunner pid=59651)[0m Total training steps: 1
+[36m(TaskRunner pid=59651)[0m colocated worker base class <class 'verl.single_controller.base.worker.Worker'>
+[36m(TaskRunner pid=59651)[0m /root/autodl-tmp/verl_src/verl/trainer/ppo/ray_trainer.py:296: UserWarning: Disabled critic as algorithm.adv_estimator != gae. If it is not intended, please set critic.enable=True
+[36m(TaskRunner pid=59651)[0m   self.use_critic = need_critic(self.config)
+[36m(pid=60207)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+[36m(pid=60207)[0m   import pynvml  # type: ignore[import]
+[36m(WorkerDict pid=60206)[0m /root/autodl-tmp/verl_src/verl/workers/engine/mindspeed/transformer_impl.py:24: UserWarning: NPU not support router replay for now.
+[36m(WorkerDict pid=60206)[0m   from verl.utils.megatron.router_replay_patch import RouterReplay
+[36m(WorkerDict pid=60207)[0m [Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[36m(WorkerDict pid=60207)[0m Warning: Failed to set NUMA affinity: libnuma.so: cannot open shared object file: No such file or directory
+[36m(WorkerDict pid=60207)[0m `torch_dtype` is deprecated! Use `dtype` instead!
+[36m(pid=60206)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+[36m(pid=60206)[0m   import pynvml  # type: ignore[import]
+[36m(WorkerDict pid=60207)[0m Loading checkpoint shards:   0%|                                                                                                                           | 0/3 [00:00<?, ?it/s]
+[36m(WorkerDict pid=60207)[0m Loading checkpoint shards:  33%|██████████████████████████████████████▎                                                                            | 1/3 [00:00<00:01,  1.13it/s]
+[36m(WorkerDict pid=60207)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention
+[36m(WorkerDict pid=60207)[0m Skipping monkey patch for Qwen3ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch
+[36m(WorkerDict pid=60207)[0m Loading pre-trained LoRA adapter to from: checkpoints/qwen3_4b_graph_planner_lora
+[36m(WorkerDict pid=60207)[0m Loading checkpoint shards:  67%|████████████████████████████████████████████████████████████████████████████▋                                      | 2/3 [00:01<00:00,  1.07it/s]Loading checkpoint shards: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 3/3 [00:01<00:00,  1.60it/s]
+[36m(WorkerDict pid=60206)[0m PeftModelForCausalLM contains 4.06B parameters
+[36m(WorkerDict pid=60206)[0m Before FSDP, memory allocated (GB): 0.00, memory reserved (GB): 0.12, device memory used/total (GB): 0.67/94.97
+[36m(WorkerDict pid=60206)[0m [Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[36m(WorkerDict pid=60206)[0m Warning: Failed to set NUMA affinity: libnuma.so: cannot open shared object file: No such file or directory
+[36m(WorkerDict pid=60206)[0m NCCL version 2.27.3+cuda12.9
+[36m(WorkerDict pid=60207)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:678: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=60207)[0m   warnings.warn(
+[36m(WorkerDict pid=60207)[0m /root/autodl-tmp/verl_src/verl/workers/engine/mindspeed/transformer_impl.py:24: UserWarning: NPU not support router replay for now.
+[36m(WorkerDict pid=60207)[0m   from verl.utils.megatron.router_replay_patch import RouterReplay
+[36m(WorkerDict pid=60206)[0m `torch_dtype` is deprecated! Use `dtype` instead!
+[36m(WorkerDict pid=60206)[0m Loading checkpoint shards:   0%|                                                                                                                           | 0/3 [00:00<?, ?it/s]
+[36m(WorkerDict pid=60206)[0m Loading checkpoint shards:  33%|██████████████████████████████████████▎                                                                            | 1/3 [00:00<00:01,  1.09it/s]
+[36m(WorkerDict pid=60206)[0m After FSDP, memory allocated (GB): 7.55, memory reserved (GB): 11.51, device memory used/total (GB): 12.35/94.97
+[36m(WorkerDict pid=60206)[0m Total steps: 1, num_warmup_steps: 0
+[36m(WorkerDict pid=60206)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(WorkerDict pid=60206)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention
+[36m(WorkerDict pid=60206)[0m Skipping monkey patch for Qwen3ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch
+[36m(WorkerDict pid=60206)[0m Loading pre-trained LoRA adapter to from: checkpoints/qwen3_4b_graph_planner_lora
+[36m(TaskRunner pid=59651)[0m WARNING 04-14 00:11:17 [api_server.py:1213] LoRA dynamic loading & unloading is enabled in the API server. This should ONLY be used for local development!
+[36m(pid=61371)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+[36m(pid=61371)[0m   import pynvml  # type: ignore[import]
+[36m(WorkerDict pid=60206)[0m Loading checkpoint shards:  67%|████████████████████████████████████████████████████████████████████████████▋                                      | 2/3 [00:01<00:00,  1.01it/s]Loading checkpoint shards: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 3/3 [00:02<00:00,  1.49it/s]
+[36m(WorkerDict pid=60206)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:678: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=60206)[0m   warnings.warn(
+[36m(WorkerDict pid=60206)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0[32m [repeated 5x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(pid=61377)[0m WARNING 04-14 00:11:24 [api_server.py:1213] LoRA dynamic loading & unloading is enabled in the API server. This should ONLY be used for local development!
+[36m(vLLMHttpServer pid=61377)[0m ['serve',
+[36m(vLLMHttpServer pid=61377)[0m  '/root/autodl-tmp/models/qwen3-4b-instruct',
+[36m(vLLMHttpServer pid=61377)[0m  '--dtype',
+[36m(vLLMHttpServer pid=61377)[0m  'bfloat16',
+[36m(vLLMHttpServer pid=61377)[0m  '--load_format',
+[36m(vLLMHttpServer pid=61377)[0m  'safetensors',
+[36m(vLLMHttpServer pid=61377)[0m  '--distributed_executor_backend',
+[36m(vLLMHttpServer pid=61377)[0m  'mp',
+[36m(vLLMHttpServer pid=61377)[0m  '--worker_extension_cls',
+[36m(vLLMHttpServer pid=61377)[0m  'verl.workers.rollout.vllm_rollout.utils.vLLMColocateWorkerExtension',
+[36m(vLLMHttpServer pid=61377)[0m  '--trust_remote_code',
+[36m(vLLMHttpServer pid=61377)[0m  '--max_model_len',
+[36m(vLLMHttpServer pid=61377)[0m  '4096',
+[36m(vLLMHttpServer pid=61377)[0m  '--max_num_seqs',
+[36m(vLLMHttpServer pid=61377)[0m  '64',
+[36m(vLLMHttpServer pid=61377)[0m  '--enable_chunked_prefill',
+[36m(vLLMHttpServer pid=61377)[0m  '--max_num_batched_tokens',
+[36m(vLLMHttpServer pid=61377)[0m  '8192',
+[36m(vLLMHttpServer pid=61377)[0m  '--enable_prefix_caching',
+[36m(vLLMHttpServer pid=61377)[0m  '--enable_sleep_mode',
+[36m(vLLMHttpServer pid=61377)[0m  '--logprobs_mode',
+[36m(vLLMHttpServer pid=61377)[0m  'processed_logprobs',
+[36m(vLLMHttpServer pid=61377)[0m  '--gpu_memory_utilization',
+[36m(vLLMHttpServer pid=61377)[0m  '0.72',
+[36m(vLLMHttpServer pid=61377)[0m  '--disable_log_stats',
+[36m(vLLMHttpServer pid=61377)[0m  '--tensor_parallel_size',
+[36m(vLLMHttpServer pid=61377)[0m  '2',
+[36m(vLLMHttpServer pid=61377)[0m  '--seed',
+[36m(vLLMHttpServer pid=61377)[0m  '0',
+[36m(vLLMHttpServer pid=61377)[0m  '--override_generation_config',
+[36m(vLLMHttpServer pid=61377)[0m  '{"temperature": 0.8, "top_k": -1, "top_p": 0.95, "repetition_penalty": 1.0, '
+[36m(vLLMHttpServer pid=61377)[0m  '"max_new_tokens": 1024}',
+[36m(vLLMHttpServer pid=61377)[0m  '--hf_overrides',
+[36m(vLLMHttpServer pid=61377)[0m  '{}',
+[36m(vLLMHttpServer pid=61377)[0m  '--scheduling_policy',
+[36m(vLLMHttpServer pid=61377)[0m  'fcfs',
+[36m(vLLMHttpServer pid=61377)[0m  '--compilation_config',
+[36m(vLLMHttpServer pid=61377)[0m  '{"cudagraph_mode": "FULL_AND_PIECEWISE"}',
+[36m(vLLMHttpServer pid=61377)[0m  '--enable_lora',
+[36m(vLLMHttpServer pid=61377)[0m  '--max_loras',
+[36m(vLLMHttpServer pid=61377)[0m  '1',
+[36m(vLLMHttpServer pid=61377)[0m  '--max_lora_rank',
+[36m(vLLMHttpServer pid=61377)[0m  '16']
+[36m(vLLMHttpServer pid=61377)[0m WARNING 04-14 00:11:25 [lora.py:92] `lora_extra_vocab_size` is deprecated and will be removed in v0.12.0. Additional vocabulary support for LoRA adapters is being phased out.
+[36m(vLLMHttpServer pid=61377)[0m WARNING:2026-04-14 00:11:25,538:agent loop only support torch and npu profiler, got None
+[36m(vLLMHttpServer pid=61377)[0m INFO:2026-04-14 00:11:25,538:vLLMHttpServer, replica_rank: 0, node_rank: 0, CUDA_VISIBLE_DEVICES: 0,1, master_address: 172.17.0.12, master_port: 42115, data_parallel_rpc_port: 35049, data_parallel_master_port: 42143
+[36m(vLLMHttpServer pid=61377)[0m INFO:2026-04-14 00:11:25,549:override_generation_config: {'temperature': 0.8, 'top_k': -1, 'top_p': 0.95, 'repetition_penalty': 1.0, 'max_new_tokens': 1024}
+[36m(vLLMHttpServer pid=61377)[0m INFO:2026-04-14 00:11:25,549:enable_sleep_mode: True
+[36m(vLLMHttpServer pid=61377)[0m The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[36m(vLLMHttpServer pid=61377)[0m `torch_dtype` is deprecated! Use `dtype` instead!
+[36m(pid=61377)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.[32m [repeated 8x across cluster][0m
+[36m(pid=61377)[0m   import pynvml  # type: ignore[import][32m [repeated 8x across cluster][0m
+[36m(vLLMHttpServer pid=61377)[0m WARNING 04-14 00:11:25 [__init__.py:3036] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: In a Ray actor and can only be spawned; CUDA is initialized
+[36m(vLLMHttpServer pid=61377)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=61377)[0m   import pynvml  # type: ignore[import][32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=61377)[0m W0414 00:11:35.344000 63519 site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+[36m(vLLMHttpServer pid=61377)[0m W0414 00:11:35.344000 63519 site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+[36m(vLLMHttpServer pid=61377)[0m W0414 00:11:35.369000 63520 site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+[36m(vLLMHttpServer pid=61377)[0m W0414 00:11:35.369000 63520 site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+[36m(vLLMHttpServer pid=61377)[0m [Gloo] Rank [Gloo] Rank 10 is connected to  is connected to 11 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 11
+[36m(vLLMHttpServer pid=61377)[0m 
+[36m(vLLMHttpServer pid=61377)[0m [Gloo] Rank [Gloo] Rank 01 is connected to  is connected to 11 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 11
+[36m(vLLMHttpServer pid=61377)[0m 
+[36m(vLLMHttpServer pid=61377)[0m NCCL version 2.27.3+cuda12.9
+[36m(vLLMHttpServer pid=61377)[0m WARNING 04-14 00:11:37 [symm_mem.py:58] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+[36m(vLLMHttpServer pid=61377)[0m WARNING 04-14 00:11:37 [symm_mem.py:58] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+[36m(vLLMHttpServer pid=61377)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(vLLMHttpServer pid=61377)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(vLLMHttpServer pid=61377)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(vLLMHttpServer pid=61377)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(vLLMHttpServer pid=61377)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(vLLMHttpServer pid=61377)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(vLLMHttpServer pid=61377)[0m [Gloo] Rank [Gloo] Rank 01 is connected to  is connected to 11 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 11
+[36m(vLLMHttpServer pid=61377)[0m 
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP0 pid=63519)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+[36m(vLLMHttpServer pid=61377)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+[36m(vLLMHttpServer pid=61377)[0m   import pynvml  # type: ignore[import]
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP0 pid=63519)[0;0m Loading safetensors checkpoint shards:  33% Completed | 1/3 [00:00<00:00,  2.82it/s]
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP0 pid=63519)[0;0m Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:00<00:00,  4.37it/s]
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP0 pid=63519)[0;0m Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:00<00:00,  4.14it/s]
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP0 pid=63519)[0;0m 
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP1 pid=63520)[0;0m [1;36m(Worker_TP0 pid=63519)[0;0m 2026-04-14 00:12:15,121 - INFO - autotuner.py:256 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[36m(vLLMHttpServer pid=61377)[0m 2026-04-14 00:12:15,121 - INFO - autotuner.py:256 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP0 pid=63519)[0;0m 2026-04-14 00:12:15,370 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process ends
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP1 pid=63520)[0;0m 2026-04-14 00:12:15,370 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process ends
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP0 pid=63519)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|                                                                                            | 0/19 [00:00<?, ?it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   5%|████▍                                                                               | 1/19 [00:00<00:02,  7.73it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  11%|████████▊                                                                           | 2/19 [00:02<00:21,  1.27s/it]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  16%|█████████████▎                                                                      | 3/19 [00:03<00:17,  1.10s/it]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  26%|██████████████████████                                                              | 5/19 [00:03<00:07,  1.93it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|██████████████████████████████▉                                                     | 7/19 [00:03<00:03,  3.13it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|███████████████████████████████████████▊                                            | 9/19 [00:03<00:02,  4.46it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  58%|████████████████████████████████████████████████                                   | 11/19 [00:03<00:01,  5.86it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  68%|████████████████████████████████████████████████████████▊                          | 13/19 [00:03<00:00,  7.22it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  79%|█████████████████████████████████████████████████████████████████▌                 | 15/19 [00:03<00:00,  8.47it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  89%|██████████████████████████████████████████████████████████████████████████▎        | 17/19 [00:04<00:00,  9.65it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|███████████████████████████████████████████████████████████████████████████████████| 19/19 [00:06<00:00,  1.97it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|███████████████████████████████████████████████████████████████████████████████████| 19/19 [00:06<00:00,  2.74it/s]
+[36m(vLLMHttpServer pid=61377)[0m [1;36m(Worker_TP0 pid=63519)[0;0m Capturing CUDA graphs (decode, FULL):   0%|                                                                                                               | 0/11 [00:00<?, ?it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (decode, FULL):   9%|█████████▎                                                                                             | 1/11 [00:00<00:01,  5.87it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (decode, FULL):  27%|████████████████████████████                                                                           | 3/11 [00:00<00:00,  9.95it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (decode, FULL):  45%|██████████████████████████████████████████████▊                                                        | 5/11 [00:00<00:00, 11.38it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (decode, FULL):  64%|█████████████████████████████████████████████████████████████████▌                                     | 7/11 [00:00<00:00, 12.22it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (decode, FULL):  82%|████████████████████████████████████████████████████████████████████████████████████▎                  | 9/11 [00:00<00:00, 12.60it/s]
+[36m(vLLMHttpServer pid=61377)[0m Capturing CUDA graphs (decode, FULL): 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████| 11/11 [00:00<00:00, 13.08it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████| 11/11 [00:00<00:00, 12.03it/s]
+[36m(vLLMHttpServer pid=61377)[0m WARNING 04-14 00:12:24 [model.py:1389] Default sampling parameters have been overridden by the model's Hugging Face generation config recommended from the model creator. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+[36m(vLLMHttpServer pid=61377)[0m INFO:2026-04-14 00:12:24,744:Initializing a V1 LLM engine with config: model='/root/autodl-tmp/models/qwen3-4b-instruct', speculative_config=None, tokenizer='/root/autodl-tmp/models/qwen3-4b-instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=safetensors, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/root/autodl-tmp/models/qwen3-4b-instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":128,"local_cache_dir":null}
+[36m(TaskRunner pid=59651)[0m AgentLoopManager: ['172.17.0.12:43017']
+[36m(pid=65467)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+[36m(pid=65467)[0m   import pynvml  # type: ignore[import]
+[36m(TaskRunner pid=59651)[0m Checkpoint tracker file does not exist: /root/autodl-tmp/PR_SFT_F/outputs/round_1/runtime/planner_checkpoint/run/latest_checkpointed_iteration.txt
+[36m(TaskRunner pid=59651)[0m Training from scratch
+[36m(WorkerDict pid=60206)[0m WARNING 04-14 00:12:27 [api_server.py:1213] LoRA dynamic loading & unloading is enabled in the API server. This should ONLY be used for local development!
+[36m(WorkerDict pid=60206)[0m INFO:2026-04-14 00:12:30,525:update_weights done, time cost: 1.26s
+[36m(TaskRunner pid=59651)[0m Training Progress:   0%|                                                                                                                                   | 0/1 [00:00<?, ?it/s]
+[36m(AgentLoopWorker pid=65471)[0m WARNING 04-14 00:12:33 [api_server.py:1213] LoRA dynamic loading & unloading is enabled in the API server. This should ONLY be used for local development!
+[36m(AgentLoopWorker pid=65473)[0m WARNING 04-14 00:12:33 [api_server.py:1213] LoRA dynamic loading & unloading is enabled in the API server. This should ONLY be used for local development!
+[36m(AgentLoopWorker pid=65471)[0m Using dataset class: RLHFDataset
+[36m(vLLMHttpServer pid=61377)[0m WARNING 04-14 00:12:34 [processor.py:215] vLLM has deprecated support for supporting different tokenizers for different LoRAs. By default, vLLM uses base model's tokenizer. If you are using a LoRA with its own tokenizer, consider specifying `--tokenizer [lora_path]` to use the LoRA tokenizer.
+[36m(AgentLoopWorker pid=65469)[0m You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[36m(pid=65472)[0m /root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.[32m [repeated 7x across cluster][0m
+[36m(pid=65472)[0m   import pynvml  # type: ignore[import][32m [repeated 7x across cluster][0m
+[36m(AgentLoopWorker pid=65466)[0m You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.[32m [repeated 4x across cluster][0m
+[36m(TaskRunner pid=59651)[0m local_global_step_folder: outputs/round_1/runtime/planner_checkpoint/run/global_step_1
+[36m(AgentLoopWorker pid=65470)[0m WARNING 04-14 00:12:33 [api_server.py:1213] LoRA dynamic loading & unloading is enabled in the API server. This should ONLY be used for local development![32m [repeated 6x across cluster][0m
+[36m(AgentLoopWorker pid=65470)[0m Using dataset class: RLHFDataset[32m [repeated 7x across cluster][0m
+[36m(WorkerDict pid=60207)[0m INFO:2026-04-14 00:15:10,207:[Rank 1] Saved model to /root/autodl-tmp/PR_SFT_F/outputs/round_1/runtime/planner_checkpoint/run/global_step_1/actor/model_world_size_2_rank_1.pt
+[36m(WorkerDict pid=60207)[0m INFO:2026-04-14 00:15:10,208:[Rank 1] Saved extra_state to /root/autodl-tmp/PR_SFT_F/outputs/round_1/runtime/planner_checkpoint/run/global_step_1/actor/extra_state_world_size_2_rank_1.pt
+[36m(AgentLoopWorker pid=65468)[0m You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=60206)[0m INFO:2026-04-14 00:15:11,603:[Rank 0] Saved model config and tokenizer class to /root/autodl-tmp/PR_SFT_F/outputs/round_1/runtime/planner_checkpoint/run/global_step_1/actor/huggingface
+[36m(WorkerDict pid=60206)[0m INFO:2026-04-14 00:15:14,092:update_weights done, time cost: 0.77s
+[36m(TaskRunner pid=59651)[0m step:1 - global_seqlen/min:53663 - global_seqlen/max:54895 - global_seqlen/minmax_diff:1232 - global_seqlen/balanced_min:54278 - global_seqlen/balanced_max:54280 - global_seqlen/mean:54279.0 - actor/entropy:0.1737634539604187 - perf/mfu/actor_infer:0.0 - actor/pg_clipfrac:np.float64(0.0) - actor/ppo_kl:np.float64(0.0) - actor/pg_clipfrac_lower:np.float64(0.0) - actor/pg_loss:np.float64(0.04443312366493046) - actor/kl_loss:np.float64(1.6250911029055715) - actor/kl_coef:np.float64(0.0010000000000000005) - actor/loss:np.float64(0.04605821892619133) - actor/grad_norm:np.float64(0.25923287868499756) - actor/lr:np.float64(1e-05) - perf/mfu/actor:np.float64(0.0) - training/global_step:1 - training/epoch:0 - critic/score/mean:0.8369531631469727 - critic/score/max:1.0 - critic/score/min:-1.0 - critic/rewards/mean:0.8369531631469727 - critic/rewards/max:1.0 - critic/rewards/min:-1.0 - critic/advantages/mean:-0.0444331131875515 - critic/advantages/max:0.8660247325897217 - critic/advantages/min:-1.4999985694885254 - critic/returns/mean:-0.0444331131875515 - critic/returns/max:0.8660247325897217 - critic/returns/min:-1.4999985694885254 - response_length/mean:545.703125 - response_length/max:1024.0 - response_length/min:309.0 - response_length/clip_ratio:0.015625 - response_length_non_aborted/mean:545.703125 - response_length_non_aborted/max:1024.0 - response_length_non_aborted/min:309.0 - response_length_non_aborted/clip_ratio:0.015625 - response/aborted_ratio:0.0 - prompt_length/mean:302.40625 - prompt_length/max:370.0 - prompt_length/min:265.0 - prompt_length/clip_ratio:0.0 - num_turns/min:np.int32(2) - num_turns/max:np.int32(2) - num_turns/mean:np.float64(2.0) - timing_s/start_profile:0.00019592233002185822 - timing_s/agent_loop/num_preempted/min:np.int64(-1) - timing_s/agent_loop/num_preempted/max:np.int64(-1) - timing_s/agent_loop/num_preempted/mean:np.float64(-1.0) - timing_s/agent_loop/generate_sequences/min:np.float64(4.928845800459385) - timing_s/agent_loop/generate_sequences/max:np.float64(18.367002507671714) - timing_s/agent_loop/generate_sequences/mean:np.float64(10.840457834492554) - timing_s/agent_loop/tool_calls/min:np.float64(0.0) - timing_s/agent_loop/tool_calls/max:np.float64(0.0) - timing_s/agent_loop/tool_calls/mean:np.float64(0.0) - timing_s/agent_loop/slowest/generate_sequences:np.float64(18.367002507671714) - timing_s/agent_loop/slowest/tool_calls:np.float64(0.0) - timing_s/agent_loop/slowest/num_preempted:np.int64(-1) - timing_s/agent_loop/slowest/prompt_length:317 - timing_s/agent_loop/slowest/response_length:1024 - timing_s/gen:27.60242646560073 - timing_s/reward:3.483705222606659e-05 - timing_s/old_log_prob:22.107890997081995 - timing_s/ref:14.120029468089342 - timing_s/adv:0.004671432077884674 - timing_s/update_actor:83.5096298083663 - timing_s/save_checkpoint:13.435889972373843 - timing_s/update_weights:2.4783227685838938 - timing_s/step:163.32054623030126 - timing_s/stop_profile:0.00016455911099910736 - timing_per_token_ms/gen:0.39516716486185727 - timing_per_token_ms/update_actor:0.7692627886324941 - timing_per_token_ms/ref:0.1300689904759607 - timing_per_token_ms/adv:4.303167042396391e-05 - perf/total_num_tokens:108558 - perf/time_per_step:163.32054623030126 - perf/throughput:332.34642702860054
+[36m(TaskRunner pid=59651)[0m 'Final validation metrics: None'
+[36m(TaskRunner pid=59651)[0m Training Progress: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [02:43<00:00, 163.43s/it]Training Progress: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [02:43<00:00, 163.44s/it]
+[36m(TaskRunner pid=59651)[0m Exception ignored in atexit callback: <function reset_all at 0x7fd487635da0>
+[36m(TaskRunner pid=59651)[0m Traceback (most recent call last):
+[36m(TaskRunner pid=59651)[0m   File "/root/miniconda3/envs/verl/lib/python3.12/site-packages/ray/thirdparty_files/colorama/initialise.py", line 32, in reset_all
+[36m(TaskRunner pid=59651)[0m     def reset_all():
+[36m(TaskRunner pid=59651)[0m     
+[36m(TaskRunner pid=59651)[0m   File "/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/data/_utils/signal_handling.py", line 73, in handler
+[36m(TaskRunner pid=59651)[0m     _error_if_any_worker_fails()
+[36m(TaskRunner pid=59651)[0m RuntimeError: DataLoader worker (pid 67211) is killed by signal: Killed. 
+[36m(WorkerDict pid=60206)[0m INFO:2026-04-14 00:15:11,452:[Rank 0] Saved model to /root/autodl-tmp/PR_SFT_F/outputs/round_1/runtime/planner_checkpoint/run/global_step_1/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=60206)[0m INFO:2026-04-14 00:15:11,453:[Rank 0] Saved extra_state to /root/autodl-tmp/PR_SFT_F/outputs/round_1/runtime/planner_checkpoint/run/global_step_1/actor/extra_state_world_size_2_rank_0.pt
+Converting verl FSDP checkpoint at outputs/round_1/runtime/planner_checkpoint/run/global_step_1/actor -> outputs/round_1/runtime/planner_checkpoint/merged
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+config: ModelMergerConfig(operation='merge', backend='fsdp', target_dir='outputs/round_1/runtime/planner_checkpoint/merged', hf_upload_path=None, private=False, test_hf_dir=None, tie_word_embedding=False, trust_remote_code=False, is_value_model=False, local_dir='outputs/round_1/runtime/planner_checkpoint/run/global_step_1/actor', hf_model_config_path='outputs/round_1/runtime/planner_checkpoint/run/global_step_1/actor/huggingface', hf_upload=False, use_cpu_initialization=False)
+Got device mesh tensor([0, 1], dtype=torch.int32), mesh_dim_names ('fsdp',)
+Processing model shards with 2 (2,) in total
+Loading 2 FSDP shards:   0%|                                                                                                                               | 0/2 [00:00<?, ?it/s]Loading 2 FSDP shards:  50%|███████████████████████████████████████████████████████████▌                                                           | 1/2 [00:03<00:03,  3.99s/it]Loading 2 FSDP shards: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 2/2 [00:03<00:00,  1.99s/it]
+`torch_dtype` is deprecated! Use `dtype` instead!
+/root/autodl-tmp/verl_src/verl/model_merger/base_model_merger.py:389: UserWarning: LoRA alpha metadata is missing or equals 0; falling back to lora_alpha=0. Please verify checkpoint LoRA metadata (lora_train_meta.json).
+  lora_path = self.save_lora_adapter(state_dict)
+Saving lora adapter to outputs/round_1/runtime/planner_checkpoint/merged/lora_adapter
+Saving model to outputs/round_1/runtime/planner_checkpoint/merged
+Saving tokenizer to outputs/round_1/runtime/planner_checkpoint/merged
+Saved final planner adapter to outputs/round_1/runtime/planner_checkpoint/final_adapter
+2026-04-14 00:16:18,336 | INFO | project.pipeline.run_one_round | Service planner is ready at http://127.0.0.1:8100/health
+2026-04-14 00:16:18,337 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.rollout.rollout_planner_candidates_vllm --input_file outputs/round_1/runtime/refresh_problems.jsonl --output_file outputs/round_1/runtime/refresh_candidates.jsonl --api_base http://127.0.0.1:8100/v1 --served_model_name planner --num_candidates 2 --num_problems 8
+2026-04-14 00:16:29,277 | INFO | project.rollout.rollout_planner_candidates_vllm | Wrote 16 planner refresh candidates to outputs/round_1/runtime/refresh_candidates.jsonl
+2026-04-14 00:16:32,013 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.rollout.build_refresh_inputs --candidates_file outputs/round_1/runtime/refresh_candidates.jsonl --solver_output_file outputs/round_1/runtime/solver_inputs.jsonl --merger_output_file outputs/round_1/runtime/merger_inputs.jsonl --checks_output_file outputs/round_1/runtime/planner_hard_checks.jsonl
+2026-04-14 00:16:32,069 | INFO | project.rollout.build_refresh_inputs | Built solver_rows=0 merger_rows=0
+2026-04-14 00:17:08,092 | INFO | project.pipeline.run_one_round | Service solver is ready at http://127.0.0.1:8102/health
+2026-04-14 00:17:08,093 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.executors.run_solver_batch --input_file outputs/round_1/runtime/solver_inputs.jsonl --output_file outputs/round_1/runtime/branch_results.jsonl --api_base http://127.0.0.1:8102/v1 --served_model_name solver
+2026-04-14 00:17:08,147 | INFO | project.executors.run_solver_batch | Wrote 0 solver results to outputs/round_1/runtime/branch_results.jsonl
+2026-04-14 00:17:40,590 | INFO | project.pipeline.run_one_round | Service merger is ready at http://127.0.0.1:8103/health
+2026-04-14 00:17:40,590 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.executors.run_merger_batch --merger_inputs_file outputs/round_1/runtime/merger_inputs.jsonl --branch_results_file outputs/round_1/runtime/branch_results.jsonl --output_file outputs/round_1/runtime/final_results.jsonl --api_base http://127.0.0.1:8103/v1 --served_model_name merger --compute_leave_one_out
+2026-04-14 00:17:40,642 | INFO | project.executors.run_merger_batch | Wrote 0 merger results to outputs/round_1/runtime/final_results.jsonl
+2026-04-14 00:17:43,173 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.verifier.infer_verifier --mode server --api_base http://127.0.0.1:8101/v1 --served_model_name verifier --input_file outputs/round_1/runtime/verifier_infer_inputs.jsonl --output_file outputs/round_1/runtime/verifier_outputs.jsonl
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2026-04-14 00:17:58,452 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.rollout.collect_refresh_buckets --candidates_file outputs/round_1/runtime/refresh_candidates.jsonl --verifier_outputs_file outputs/round_1/runtime/verifier_outputs.jsonl --branch_results_file outputs/round_1/runtime/branch_results.jsonl --final_results_file outputs/round_1/runtime/final_results.jsonl --output_refresh_file outputs/round_1/runtime/refresh_verifier.jsonl --output_pairwise_file outputs/round_1/runtime/refresh_pairs.jsonl --output_summary_file outputs/round_1/metrics/refresh_summary.json
+2026-04-14 00:17:58,518 | INFO | project.rollout.collect_refresh_buckets | Wrote refresh rows=16 pairwise rows=0 summary=outputs/round_1/metrics/refresh_summary.json
+2026-04-14 00:18:01,999 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.data_tools.merge_refresh_data --bootstrap_file data/processed/verifier_bootstrap.jsonl --refresh_file outputs/round_1/runtime/refresh_verifier.jsonl --refresh_pairwise_file outputs/round_1/runtime/refresh_pairs.jsonl --output_file outputs/round_1/runtime/verifier_train_round1.jsonl --output_pairwise_file outputs/round_1/runtime/refresh_pairs.jsonl
+2026-04-14 00:18:02,099 | INFO | project.data_tools.merge_refresh_data | Merged verifier data: bootstrap=1800 sampled=23 refresh=16 total=39
+2026-04-14 00:18:02,099 | INFO | project.data_tools.merge_refresh_data | Copied 0 refresh pairwise rows to outputs/round_1/runtime/refresh_pairs.jsonl
+2026-04-14 00:18:02,112 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.verifier.build_verifier_sft_dataset --input_file outputs/round_1/runtime/verifier_train_round1.jsonl --train_output outputs/round_1/runtime/verifier_train.parquet --val_output outputs/round_1/runtime/verifier_val.parquet
+2026-04-14 00:18:02,406 | INFO | project.verifier.build_verifier_sft_dataset | Wrote train=36 rows to outputs/round_1/runtime/verifier_train.parquet
+2026-04-14 00:18:02,406 | INFO | project.verifier.build_verifier_sft_dataset | Wrote val=3 rows to outputs/round_1/runtime/verifier_val.parquet
+2026-04-14 00:18:02,448 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.verifier.train_verifier_sft --model_path /root/autodl-tmp/models/qwen3-4b-instruct --train_file outputs/round_1/runtime/verifier_train.parquet --val_file outputs/round_1/runtime/verifier_val.parquet --pairwise_file outputs/round_1/runtime/refresh_pairs.jsonl --output_dir outputs/round_1/runtime/verifier_checkpoint
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2026-04-14 00:18:06,017 | INFO | project.verifier.train_verifier_sft | Training verifier with args: {'model_path': '/root/autodl-tmp/models/qwen3-4b-instruct', 'train_file': 'outputs/round_1/runtime/verifier_train.parquet', 'val_file': 'outputs/round_1/runtime/verifier_val.parquet', 'pairwise_file': 'outputs/round_1/runtime/refresh_pairs.jsonl', 'output_dir': 'outputs/round_1/runtime/verifier_checkpoint', 'resume_adapter_path': None, 'resume_head_path': None, 'max_length': 3072, 'lora_rank': 16, 'lora_alpha': 32, 'learning_rate': 5e-05, 'epochs': 2, 'micro_batch_size': 1, 'grad_accum_steps': 8, 'logging_steps': 20, 'eval_steps': 200, 'save_steps': 200, 'pairwise_batch_size': 2, 'regression_weight': 0.2, 'ranking_weight': 0.2, 'ranking_beta': 1.0, 'dtype': 'bfloat16', 'seed': 42, 'log_file': None}
+2026-04-14 00:18:06,017 | INFO | project.verifier.train_verifier_sft | Verifier online reward source is generated JSON scalar_score. scalar_head is trained only as an auxiliary regularizer and is not served through vLLM.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|                                                                                                                           | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 3/3 [00:00<00:00, 163.87it/s]
+  0%|                                                                                                                                                     | 0/10 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/checkpoint.py:85: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+ 10%|██████████████                                                                                                                               | 1/10 [00:01<00:15,  1.70s/it] 20%|████████████████████████████▏                                                                                                                | 2/10 [00:02<00:11,  1.46s/it] 30%|██████████████████████████████████████████▎                                                                                                  | 3/10 [00:04<00:09,  1.33s/it] 40%|████████████████████████████████████████████████████████▍                                                                                    | 4/10 [00:05<00:07,  1.29s/it] 50%|██████████████████████████████████████████████████████████████████████▌                                                                      | 5/10 [00:06<00:05,  1.05s/it] 60%|████████████████████████████████████████████████████████████████████████████████████▌                                                        | 6/10 [00:07<00:04,  1.10s/it] 70%|██████████████████████████████████████████████████████████████████████████████████████████████████▋                                          | 7/10 [00:08<00:03,  1.13s/it] 80%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊                            | 8/10 [00:09<00:02,  1.14s/it] 90%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉              | 9/10 [00:10<00:01,  1.16s/it]100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 10/10 [00:11<00:00,  1.02it/s]                                                                                                                                                                                 {'train_runtime': 11.3506, 'train_samples_per_second': 6.343, 'train_steps_per_second': 0.881, 'train_loss': 19.15140380859375, 'epoch': 2.0}
+100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 10/10 [00:11<00:00,  1.02it/s]100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 10/10 [00:11<00:00,  1.13s/it]
+2026-04-14 00:18:20,141 | INFO | project.verifier.train_verifier_sft | Saved verifier artifacts to outputs/round_1/runtime/verifier_checkpoint
+2026-04-14 00:18:20,983 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.verifier.eval_verifier --val_file outputs/round_1/runtime/verifier_val.parquet --mode local --model_path /root/autodl-tmp/models/qwen3-4b-instruct --adapter_path outputs/round_1/runtime/verifier_checkpoint --output_json outputs/round_1/metrics/verifier_eval.json --output_md outputs/round_1/metrics/verifier_eval.md
+/root/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+`torch_dtype` is deprecated! Use `dtype` instead!
+2026-04-14 00:18:24,718 | INFO | accelerate.utils.modeling | We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading checkpoint shards:   0%|                                                                                                                           | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|██████████████████████████████████████▎                                                                            | 1/3 [00:00<00:01,  1.82it/s]Loading checkpoint shards:  67%|████████████████████████████████████████████████████████████████████████████▋                                      | 2/3 [00:01<00:00,  1.82it/s]Loading checkpoint shards: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 3/3 [00:01<00:00,  2.69it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+2026-04-14 00:18:39,996 | INFO | project.verifier.eval_verifier | Wrote verifier metrics to outputs/round_1/metrics/verifier_eval.json and outputs/round_1/metrics/verifier_eval.md
+2026-04-14 00:18:40,676 | INFO | project.pipeline.run_one_round | Running: /root/miniconda3/envs/verl/bin/python -m project.pipeline.save_round_artifacts --round_id 1 --planner_src outputs/round_1/runtime/planner_checkpoint/final_adapter --verifier_src outputs/round_1/runtime/verifier_checkpoint --metrics_files outputs/round_1/metrics/refresh_summary.json,outputs/round_1/metrics/verifier_eval.json,outputs/round_1/metrics/verifier_eval.md --log_files outputs/round_1/logs/verifier_service.log,outputs/round_1/logs/planner_service.log,outputs/round_1/logs/solver_service.log,outputs/round_1/logs/merger_service.log --output_root outputs
+2026-04-14 00:18:40,824 | INFO | project.pipeline.save_round_artifacts | Saved round artifacts to outputs/round_1
+2026-04-14 00:18:40,834 | INFO | project.pipeline.run_one_round | Round 1 completed. Summary written to outputs/round_1/round_summary.json

@@ -1,0 +1,35 @@
+=========================================
+ LoRA inference config
+=========================================
+  ADAPTER_PATH=./checkpoints/qwen3_4b_graph_planner_lora
+  BASE_MODEL=<auto from adapter>
+  TOKENIZER_PATH=<auto>
+  BUDGET=mid
+  PROBLEM=
+  PROBLEM_FILE=/home/wzy/PR_SFT_F/problem.txt
+  MAX_NEW_TOKENS=1024
+  TEMPERATURE=0.0
+  TOP_P=1.0
+  TOP_K=50
+  REPETITION_PENALTY=1.0
+  DTYPE=auto
+  DEVICE_MAP=auto
+  OUTPUT_FILE=/home/wzy/PR_SFT_F/logs/planner_output.json
+  EXTRA_ARGS=<none>
+=========================================
+Traceback (most recent call last):
+  File "/Key/wzy/PR_SFT_F/scripts/infer_sft_lora.py", line 143, in <module>
+    main()
+  File "/Key/wzy/PR_SFT_F/scripts/infer_sft_lora.py", line 105, in main
+    problem = load_problem(args.problem, args.problem_file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Key/wzy/PR_SFT_F/scripts/infer_sft_lora.py", line 55, in load_problem
+    text = Path(problem_file).read_text(encoding="utf-8").strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wzy/miniconda3/envs/vllm_branch/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wzy/miniconda3/envs/vllm_branch/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/wzy/PR_SFT_F/problem.txt'
