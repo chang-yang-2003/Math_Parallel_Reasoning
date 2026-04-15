@@ -20,6 +20,7 @@ BUCKET_PRIORITY = {
     "borderline": 3,
     "hack_or_structure_fail": 4,
 }
+UNSAFE_SUMMARY_SOURCES = {"think_empty_tail", "think_unclosed", "no_tag"}
 
 
 def clip(value: float, lower: float, upper: float) -> float:
@@ -115,13 +116,22 @@ def main() -> None:
 
     refresh_rows: list[dict[str, Any]] = []
     summary_rows: list[dict[str, Any]] = []
+    skipped_candidates = 0
 
     for candidate_id, candidate in candidates.items():
+        if candidate_id not in final_results:
+            skipped_candidates += 1
+            LOGGER.warning("Skipping candidate %s because merger output is missing", candidate_id)
+            continue
         check = run_hard_checks(candidate.get("planner_graph") or candidate.get("planner_raw_text"))
         planner_graph = check["payload"] if not check["fatal"] else None
         verifier_output = verifier_outputs.get(candidate_id, {}).get("verifier_output", {})
         full_result = final_results.get(candidate_id, {})
         solver_branch_outputs = sorted(branch_results_by_candidate.get(candidate_id, []), key=lambda item: int(item["branch_id"]))
+        if any(str(item.get("summary_source") or "") in UNSAFE_SUMMARY_SOURCES for item in solver_branch_outputs):
+            skipped_candidates += 1
+            LOGGER.warning("Skipping candidate %s because solver summaries are unsafe", candidate_id)
+            continue
         hack_flags = normalize_hack_flags({**check.get("hack_flags", {}), **dict(verifier_output.get("hack_flags", {}))})
         final_correct_num = float(full_result.get("final_correct") if full_result.get("final_correct") is not None else 0.0)
         branch_contribution = float(full_result.get("branch_contribution", 0.0) or 0.0)
@@ -220,10 +230,11 @@ def main() -> None:
     write_jsonl(args.output_pairwise_file, pairwise_rows)
     Path(args.output_summary_file).write_text(json.dumps(summary_rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     LOGGER.info(
-        "Wrote refresh rows=%d pairwise rows=%d summary=%s",
+        "Wrote refresh rows=%d pairwise rows=%d summary=%s | skipped_candidates=%d",
         len(trimmed_rows),
         len(pairwise_rows),
         args.output_summary_file,
+        skipped_candidates,
     )
 
 

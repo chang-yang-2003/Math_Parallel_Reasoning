@@ -10,6 +10,11 @@ from project.utils.math_answer_utils import compare_answers
 
 
 LOGGER = get_logger("project.executors.run_merger_batch")
+UNSAFE_SUMMARY_SOURCES = {"think_empty_tail", "think_unclosed", "no_tag"}
+
+
+def has_unsafe_solver_summaries(branch_outputs: list[dict[str, Any]]) -> bool:
+    return any(str(item.get("summary_source") or "") in UNSAFE_SUMMARY_SOURCES for item in branch_outputs)
 
 
 def merge_once(
@@ -56,8 +61,17 @@ def main() -> None:
         branches_by_candidate.setdefault(row["candidate_id"], []).append(row)
 
     outputs: list[dict[str, Any]] = []
+    skipped_candidates = 0
     for row in merger_inputs:
         branch_outputs = sorted(branches_by_candidate.get(row["candidate_id"], []), key=lambda item: int(item["branch_id"]))
+        if has_unsafe_solver_summaries(branch_outputs):
+            skipped_candidates += 1
+            LOGGER.warning(
+                "Skipping merger for candidate %s due to unsafe solver summaries: %s",
+                row["candidate_id"],
+                [item.get("summary_source") for item in branch_outputs],
+            )
+            continue
         full_result = merge_once(args.api_base, args.served_model_name, row["original_problem"], row["planner_graph"], branch_outputs, args.max_tokens)
         full_compare = compare_answers(full_result["final_answer_text"], row.get("answer_key"))
         full_result.update(full_compare)
@@ -100,7 +114,7 @@ def main() -> None:
             }
         )
     write_jsonl(args.output_file, outputs)
-    LOGGER.info("Wrote %d merger results to %s", len(outputs), args.output_file)
+    LOGGER.info("Wrote %d merger results to %s | skipped_candidates=%d", len(outputs), args.output_file, skipped_candidates)
 
 
 if __name__ == "__main__":

@@ -311,6 +311,7 @@ def main() -> None:
             extra_env={
                 "CUDA_VISIBLE_DEVICES": args.solver_service_devices,
                 "SOLVER_MODEL_PATH": args.solver_model_path,
+                "REASONING_PARSER": "deepseek_r1" if args.solver_strategy == "thinking" else "",
                 "PORT": "8102",
                 "TENSOR_PARALLEL_SIZE": str(args.solver_service_tp),
                 "MAX_MODEL_LEN": str(args.solver_service_max_model_len),

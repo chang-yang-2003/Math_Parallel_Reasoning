@@ -15,5 +15,24 @@ MAX_NUM_SEQS="${MAX_NUM_SEQS:-32}"
 MAX_NUM_BATCHED_TOKENS="${MAX_NUM_BATCHED_TOKENS:-8192}"
 DTYPE="${DTYPE:-bfloat16}"
 SERVED_MODEL_NAME="${SERVED_MODEL_NAME:-solver}"
+REASONING_PARSER="${REASONING_PARSER:-}"
 
-exec vllm serve "${SOLVER_MODEL_PATH}"   --host "${HOST}"   --port "${PORT}"   --served-model-name "${SERVED_MODEL_NAME}"   --tensor-parallel-size "${TENSOR_PARALLEL_SIZE}"   --max-model-len "${MAX_MODEL_LEN}"   --gpu-memory-utilization "${GPU_MEMORY_UTILIZATION}"   --max-num-seqs "${MAX_NUM_SEQS}"   --max-num-batched-tokens "${MAX_NUM_BATCHED_TOKENS}"   --dtype "${DTYPE}"   --trust-remote-code
+cmd=(
+  vllm serve "${SOLVER_MODEL_PATH}"
+  --host "${HOST}"
+  --port "${PORT}"
+  --served-model-name "${SERVED_MODEL_NAME}"
+  --tensor-parallel-size "${TENSOR_PARALLEL_SIZE}"
+  --max-model-len "${MAX_MODEL_LEN}"
+  --gpu-memory-utilization "${GPU_MEMORY_UTILIZATION}"
+  --max-num-seqs "${MAX_NUM_SEQS}"
+  --max-num-batched-tokens "${MAX_NUM_BATCHED_TOKENS}"
+  --dtype "${DTYPE}"
+  --trust-remote-code
+)
+
+if [[ -n "${REASONING_PARSER}" ]]; then
+  cmd+=(--reasoning-parser "${REASONING_PARSER}")
+fi
+
+exec "${cmd[@]}"
